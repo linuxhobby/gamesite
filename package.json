@@ -1,0 +1,32 @@
+{
+  "name": "gamesite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "游戏资源索引站 · 静态站 + 夸克网盘分享（SSG）",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js",
+    "dev": "node scripts/build.js && node scripts/serve.js",
+    "new": "node tools/new-game.mjs",
+    "audit:css": "node scripts/audit-css.js",
+    "lint": "eslint --no-error-on-unmatched-pattern scripts tools theme/assets",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:images": "node scripts/check-images.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "pinyin-pro": "^3.29.4",
+    "qrcode": "^1.5.4"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.2"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0"
+  }
+}

@@ -1,0 +1,794 @@
+/* ============================================================================
+   设计令牌：全站颜色 / 字号 / 行高 / 圆角 / 间距的唯一来源。
+   下面各区块一律 var() 引用，不再写死数值；需要新档位时在这里加一行。
+   ============================================================================ */
+:root {
+  /* ── 颜色 ── */
+  --bg: #f7f7f8;               /* 页面底色 */
+  --surface: #fff;             /* 卡面 / 按钮 / 顶栏底色 */
+  --card: var(--surface);      /* 卡片底色（语义别名，等同于卡面） */
+  --text: #171717;             /* 主文本 */
+  --muted: #52525b;            /* 次要文本 */
+  --brand: #4b3fe3;            /* 品牌色 */
+  --border: rgba(0, 0, 0, 0.12);
+  --brand-soft: rgba(75, 63, 227, 0.08);  /* 品牌弱底（分类标签） */
+  --brand-mark: rgba(75, 63, 227, 0.14);  /* 搜索命中高亮 */
+  --fill-soft: #f1f1f4;                   /* 中性填充（标签底） */
+  --fill-placeholder: #efeff2;            /* 海报占位底色 */
+  --fill-hover: rgba(127, 127, 127, 0.1); /* 悬浮浅底 */
+  --contact-icon: #1ebafc;        /* 页脚联系方式图标（QQ 蓝） */
+  --contact-icon-hover: #0d8ecf;  /* 同上，悬浮加深 */
+  --rank-gold: #f5b301;           /* 热门榜前三：金 */
+  --rank-silver: #9aa7b5;         /* 热门榜前三：银 */
+  --rank-bronze: #cd7f32;         /* 热门榜前三：铜 */
+  --warn: #b3261e;                /* 告警文本（失效资源横幅） */
+  --warn-soft: #fff4f0;           /* 告警弱底 */
+  --warn-border: #f3c2b6;         /* 告警描边 */
+  --pan: #0b7d66;                 /* /all/ 页网盘入口链接（区别于资源详情链接的品牌紫） */
+  --pan-hover: #075f4d;           /* 同上，悬浮加深 */
+
+  /* ── 字号阶梯：全站只用这 10 档 ── */
+  --fs-xs: 12px;    /* 角标、迷你按钮、页脚分隔符 */
+  --fs-sm: 13px;    /* 辅助信息：按钮、等宽地址、说明文字 */
+  --fs-base: 14px;  /* 次级信息：标签、页脚、输入框、卡片副标题 */
+  --fs-md: 15px;    /* 强调信息：面包屑、网盘名、订阅名（也是 body 基准） */
+  --fs-lg: 16px;    /* 正文：简介、内容页正文、卡片标题、分类胶囊 */
+  --fs-xl: 18px;    /* 列表页标题 */
+  --fs-h2: 20px;    /* 内容页小标题 */
+  --fs-h1: 23px;    /* 页面主标题（资源页 / 内容页共用） */
+  --fs-brand: 26px; /* 顶栏站名（原 30px，按反馈缩减一号） */
+  --fs-display: 72px; /* 404 大数字 */
+  /* 输入框防 iOS 聚焦缩放专用：必须恒为 16px，任何窄屏重定义都不得降档 */
+  --fs-input: 16px;
+
+  /* ── 行高 ── */
+  --lh-base: 1.65;   /* 常规元素继承值 */
+  --lh-body: 1.85;   /* 长段正文 */
+  --lh-tight: 1.4;   /* 标题 */
+  --lh-flat: 1;      /* 纯展示型大数字（404） */
+  --lh-0: 0;         /* 行高归零，消除行内块图片底部间隙（推广位） */
+  --lh-mono: 1.7;    /* 等宽文本块（文件清单目录树） */
+  /* 单行控件的固定高度（配合对应字号保证胶囊不散） */
+  --lh-tag: 22px;    /* 标签 */
+  --lh-ctl: 20px;    /* 按钮 */
+  --lh-chip: 16px;   /* 角标、迷你按钮 */
+
+  /* ── 圆角 ── */
+  --r-inline: 2px;   /* 行内强调（搜索命中） */
+  --r-chip: 4px;     /* 角标 */
+  --r-tag: 5px;      /* 标签 */
+  --r-ctl: 6px;      /* 按钮 / 输入框 */
+  --r-box: 8px;      /* 卡片内的小框（链接行、二维码、订阅地址） */
+  --r-poster: 10px;  /* 海报 */
+  --r-card: 12px;    /* 卡片 */
+  --r-pill: 999px;   /* 胶囊 */
+
+  /* ── 字体 ── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── 页面宽度：窄 / 宽两档，最终落在 --page-max 上 ──
+     档位只在 <body class="page--wide"> 一处切换，各区块一律读 --page-max，
+     不再各自写 max-width——漏一处就比全站窄一圈（标签页踩过） */
+  --page-w: 760px;
+  --page-wide: 1180px;
+  --page-max: var(--page-w);
+  --gutter: 16px;
+
+  /* ── 宫格：详情页海报宽度 = 宫格卡片宽度，两页海报尺寸与左右边线完全一致 ── */
+  --cols: 5;
+  --gap-x: 14px;
+  --gap-y: 18px;
+  --page-inner: calc(min(var(--page-wide), 100vw) - var(--gutter) * 2);
+  --tile-w: calc((var(--page-inner) - var(--gap-x) * (var(--cols) - 1)) / var(--cols));
+
+  /* ── 卡片内边距 ── */
+  --pad-card: 16px;  /* 详情卡片 */
+  --pad-page: 20px;  /* 内容页卡片 */
+
+  /* ── 页面顶部纵向节奏：分类栏 → 面包屑/页面标题 → 内容首行 ──
+     首页、分类页、内容页、详情页共用同一套值，不要给单页写覆盖 */
+  --gap-nav-bottom: 2px;   /* 分类栏底部与正文之间 */
+  --gap-head-top: 6px;     /* 面包屑 / 页面标题之上 */
+  --gap-head-bottom: 4px;  /* 面包屑 / 页面标题之下、内容首行之上；也用作标题换行行距 */
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--fs-md) / var(--lh-base) var(--font-sans);
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 页面宽度档位的唯一开关：挂在 <body> 上，页内所有容器一起生效 */
+body.page--wide { --page-max: var(--page-wide); }
+/* 页宽容器：顶栏 / 分类栏 / 正文 / 页脚共用同一组「页宽 + 居中」，
+   logo、分类条、内容区块的左右边线才严格对齐 */
+.wrap, .cats { max-width: var(--page-max); margin: 0 auto; }
+.wrap { padding: 0 var(--gutter); }
+
+/* ── 顶栏 ────────────────────────────── */
+.top {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.top__inner { display: flex; align-items: center; gap: 12px; height: 68px; }
+.top__brand { font-weight: 700; font-size: var(--fs-brand); line-height: var(--lh-tight); color: var(--brand); letter-spacing: .5px; white-space: nowrap; }
+.top__logo { width: 34px; height: 34px; margin-right: 10px; vertical-align: -8px; }
+.top__search { margin-left: auto; flex: 1; max-width: 260px; }
+.top__search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  font-size: var(--fs-base);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  outline: none;
+}
+.top__search input:focus { border-color: var(--brand); background: var(--surface); }
+
+/* ── 标题栏公告链接 ──────────────────
+   与「热榜 TOP 30」同组跟在 H1 标题之后；窄屏随 .page__aside 一起换行，
+   不占通栏、不增加顶栏高度。 */
+.page__notice { font-size: var(--fs-base); color: var(--brand); text-decoration: none; }
+.page__notice:hover { text-decoration: underline; }
+.page__notice-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 4px;
+  border-radius: var(--r-chip);
+  background: var(--brand);
+  color: var(--surface);
+  font-size: var(--fs-sm);
+}
+/* 锚点跳转时给 sticky 顶栏让位（顶栏 68px + 余量），#qq-group 同样受益 */
+.card-page h2[id] { scroll-margin-top: 80px; }
+
+/* ── 分类标签栏 ───────────────────────── */
+/* 页宽与居中已在上面的 .wrap, .cats 里统一，这里只管自身布局与上下留白 */
+.cats {
+  padding: 12px var(--gutter) var(--gap-nav-bottom);
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.cat {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  font-size: var(--fs-lg);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.cat:hover { text-decoration: none; color: var(--brand); }
+.cat.is-on { background: var(--brand); border-color: var(--brand); color: var(--surface); font-weight: 600; }
+/* 选中态是品牌色实底，计数跟着反白才看得清 */
+.cat.is-on .cat__n { color: var(--surface); opacity: .8; }
+/* 追热播是常驻虚拟栏目：弱底 + 品牌描边 + 金色圆点，与普通分类胶囊和实底选中态都区分开 */
+.cat--following { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 700; }
+.cat--following::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: var(--r-pill);
+  background: var(--rank-gold);
+  vertical-align: middle;
+}
+
+/* ── 列表页 ──────────────────────────── */
+/* 所有页面的 H1 共用 :root 的顶部节奏：margin / 行高 / 换行行距全站一致，
+   首页、分类页、内容页不再各写一套覆盖 */
+.page__title { font-size: var(--fs-xl); line-height: var(--lh-tight); margin: var(--gap-head-top) 0 var(--gap-head-bottom); display: flex; align-items: baseline; column-gap: 8px; row-gap: var(--gap-head-bottom); flex-wrap: wrap; }
+/* 首页 H1 比分类页高半档：下面还有一排分类区块标题，同级会分不清主次 */
+.page__title--home { font-size: var(--fs-h2); }
+
+/* 海报宫格：等宽自适应列，列宽由 --tile-w 决定（详情页海报复用同一个值） */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gap-y) var(--gap-x);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tile-item { display: block; }
+
+/* ── 首页分类区块：每类一行海报，窄屏按列数藏掉多出来的，始终是整行 ── */
+.home-cat { margin-top: 26px; }
+/* 首个区块沿用全站标题底部节奏，后续区块之间仍保持 26px 的分组距离 */
+.home-cat:first-child { margin-top: var(--gap-head-bottom); }
+.home-cat__head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.home-cat__title { font-size: var(--fs-xl); margin: 0; }
+.home-cat__title a { color: var(--text); }
+.home-cat__title a:hover { color: var(--brand); text-decoration: none; }
+.home-cat__more { margin-left: auto; font-size: var(--fs-base); white-space: nowrap; }
+/* 兜底入口：首页只剩每类几条，想翻全站的人从这里去 /all/ */
+.home-all { margin: 26px 0 4px; }
+
+/* ── 末行零头 ──────────────────────────
+   详情页「相关推荐」只有 5/10 条，末行孤零零一张很难看：按当前列数把不完整的
+   末行整行藏掉（先抓住「行首且落在最后 cols-1 个内」的那张，再藏它后面的）。
+   四个断点各自只对自己的列数生效；该类仅在超过 5 张时才加（见 render.js）。 */
+@media (min-width: 1001px) {
+  .grid--fit > .tile-item:nth-child(5n+1):nth-last-child(-n+4),
+  .grid--fit > .tile-item:nth-child(5n+1):nth-last-child(-n+4) ~ .tile-item { display: none; }
+}
+.tile { display: block; color: var(--text); }
+.tile:hover { text-decoration: none; }
+/* 竖版海报：宫格卡片与详情页共用同一套 2:3 版式（圆角 / 描边 / 占位底色），
+   改这里两边同步生效，不会出现「卡片海报与详情页海报差一像素」 */
+.tile__poster, .poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--r-poster);
+  background: var(--fill-placeholder);
+  border: 1px solid var(--border);
+}
+/* 卡片海报多两件事：给「最新」角标当定位基准、把图片裁进圆角里 */
+.tile__poster { position: relative; overflow: hidden; transition: border-color .15s, transform .15s; }
+.tile__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile:hover .tile__poster { border-color: var(--brand); transform: translateY(-2px); }
+.tile__new {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 1px 6px;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-chip);
+  font-weight: 600;
+  color: var(--surface);
+  background: var(--brand);
+  border-radius: var(--r-chip);
+}
+.tile__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 7px;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-tight);
+}
+.tile:hover .tile__title { color: var(--brand); }
+/* 副行：分类 + 标签 + 浏览量，一行放不下就省略号收尾 */
+.tile__meta { display: block; margin-top: 2px; font-size: var(--fs-base); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 浏览量占位：拿不到数据时为空，收起不占行高（填充后显示「· N人看过」） */
+.tile__views:empty { display: none; }
+
+/* 搜索命中高亮 */
+mark {
+  padding: 0 1px;
+  color: var(--brand);
+  background: var(--brand-mark);
+  border-radius: var(--r-inline);
+}
+
+/* ── 标签（资源页：分类 / 类型 / 日期） ── */
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: var(--fs-base);
+  line-height: var(--lh-tag);
+  color: var(--muted);
+  background: var(--fill-soft);
+  border-radius: var(--r-tag);
+}
+.tag--cat { color: var(--brand); background: var(--brand-soft); font-weight: 600; flex: 0 0 auto; }
+.tag--plain { background: transparent; }
+a.tag { color: var(--brand); text-decoration: none; }
+a.tag:hover { background: var(--brand-soft); }
+
+/* 首页平台快捷筛选：游戏站第一筛选维度，一行可点的胶囊 */
+.plat-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; }
+.plat-nav__label { color: var(--muted); font-size: var(--fs-base); }
+.plat-nav__link {
+  display: inline-block; padding: 4px 14px; border-radius: var(--r-tag);
+  color: var(--brand); background: var(--brand-soft); font-weight: 600;
+  text-decoration: none; font-size: var(--fs-base);
+}
+.plat-nav__link:hover { filter: brightness(0.95); }
+.plat-nav__all { margin-left: auto; color: var(--muted); font-size: var(--fs-base); text-decoration: none; }
+.plat-nav__all:hover { color: var(--brand); }
+.facts a { color: var(--brand); text-decoration: none; }
+.facts a:hover { text-decoration: underline; }
+
+/* 热门标签云：标签页之间互链用，也是 /all/ 页进入标签体系的入口 */
+.tagcloud { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+/* 标签总览页 /tags/：卡片比标签云多带一行分类分布，纯链接墙容易被判薄内容 */
+.taglist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tagcard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 13px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-box);
+}
+.tagcard:hover { border-color: var(--brand); text-decoration: none; }
+.tagcard__name { font-size: var(--fs-lg); font-weight: 600; color: var(--text); }
+.tagcard:hover .tagcard__name { color: var(--brand); }
+.tagcard__n { font-size: var(--fs-sm); color: var(--brand); }
+.tagcard__cats { font-size: var(--fs-sm); color: var(--muted); }
+.tagcloud__more { margin: 12px 0 0; font-size: var(--fs-base); }
+
+/* 标签聚合页：导语 + 按分类分块。卡片本身沿用 .grid，这里只管标题与段落 */
+.tag-lead { margin: 0 0 4px; font-size: var(--fs-lg); line-height: var(--lh-body); color: var(--muted); }
+.tag-group { font-size: var(--fs-h2); margin: 26px 0 12px; }
+.tag-group a { color: inherit; }
+/* 详情页「同系列」：多季剧的其它季，紧跟在正文之后 */
+.series { margin-top: 26px; }
+.series h2 { font-size: var(--fs-h2); margin: 0 0 8px; }
+
+/* ── 通用小件 ────────────────────────── */
+.muted { color: var(--muted); }
+.empty { padding: 40px 0; text-align: center; color: var(--muted); }
+/* ── 计数后缀：分类条 / 标签条 / 页面标题 / 首页区块，四处同一规格 ── */
+.cat__n, .tag__n, .page__n, .home-cat__n { font-size: var(--fs-sm); color: var(--muted); }
+.cat__n, .tag__n { margin-left: 5px; }
+.cat__n { opacity: .65; }
+/* 页面标题是 h1，粗体计数会像标题的一部分 */
+.page__n { font-weight: 400; }
+
+/* ── 标题栏 / 面包屑右侧链接组：「热榜 TOP 30」靠右 ── */
+/* 热榜整组：桌面端靠 margin-left:auto 顶到行尾；窄屏覆盖为独占一行左对齐 */
+.page__aside { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-left: auto; }
+.page__hot { font-size: var(--fs-sm); font-weight: 400; color: var(--brand); text-decoration: none; white-space: nowrap; }
+.page__hot:hover { text-decoration: underline; }
+
+/* ── 无 JS 时的全量索引（<noscript>）────
+   首屏之外靠「加载更多」补齐，禁用 JS 时只剩这份清单；它同时是不执行 JS 的
+   爬虫走完全部详情页的通道，所以排成整齐的两列栅格、链接带整行点击区 */
+.ns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; margin: 0; padding: 0; list-style: none; }
+.ns__h { font-size: var(--fs-h2); margin: 26px 0 12px; }
+/* 首页那份清单按分类分组，分类小标题比总标题矮一档 */
+.ns__cat { font-size: var(--fs-lg); margin: 18px 0 8px; }
+.ns a { display: block; padding: 5px 0; color: var(--brand); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ns a:hover { text-decoration: underline; }
+
+/* ── 内容页（关于本站 / RSS 订阅） ────── */
+.card-page {
+  padding: var(--pad-page);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+.card-page > :first-child { margin-top: 0; }
+.card-page h2 { font-size: var(--fs-h2); margin: 26px 0 12px; }
+/* 长文本统一走「正文档」：内容页正文 / 详情页简介 / 404 说明共用同一档，
+   各自的 margin 与特殊属性自己管 */
+.card-page p, .card-page li, .card-page td, .card-page th,
+.detail__desc, .nf__desc {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-body);
+  color: var(--muted);
+}
+.card-page ul, .card-page ol { margin: 0 0 12px; padding-left: 24px; }
+.card-page li + li { margin-top: 6px; }
+.card-page strong { color: var(--text); }
+.card-page table { width: 100%; border-collapse: collapse; }
+.card-page th, .card-page td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.card-page tbody tr:last-child th, .card-page tbody tr:last-child td { border-bottom: 0; }
+.card-page td:last-child, .card-page thead th:last-child { text-align: right; }
+.card-page code { word-break: break-all; }
+/* 「QQ群机器人指令」说明块：浅色底 + 品牌左边框，与正文拉开层次。
+   指令用白底小 chip 标出，第一条的长别名列表也好扫读。 */
+.cmd-box {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--brand);
+  border-radius: var(--r-box);
+  background: var(--brand-soft);
+}
+.cmd-box > :first-child { margin-top: 0; }
+.cmd-box > :last-child { margin-bottom: 0; }
+.cmd-box code {
+  padding: 1px 5px;
+  border-radius: var(--r-inline);
+  background: var(--surface);
+  word-break: normal;
+}
+/* /all/ 页标题后的网盘入口：换成另一档颜色，不与紫色的资源详情链接抢主次 */
+.card-page a.pan-link { color: var(--pan); }
+.card-page a.pan-link:hover { color: var(--pan-hover); }
+/* 内容页主标题与资源页标题共用同一档 */
+.page__title--doc { font-size: var(--fs-h1); }
+
+/* QQ 群二维码：关于本站页展示 */
+.qq-qr {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 18px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-box);
+}
+.qq-qr img {
+  display: block;
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-box);
+}
+.qq-qr .muted { margin: 0; font-size: var(--fs-sm); text-align: center; max-width: 260px; }
+
+/* QQ 群区块：二维码与右侧内容（关于本站页的机器人指令）并排；
+   窄屏由 flex-wrap 自动堆叠，二维码保持完整宽度。联系我们页没有右栏，视觉不变。 */
+.qq-layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.qq-layout__main { flex: 0 0 auto; }
+.qq-layout__aside { flex: 1 1 320px; min-width: 0; }
+.qq-layout__aside > .cmd-box { margin-top: 0; }
+
+/* RSS 订阅地址行：地址 + 复制按钮 */
+.feed-url {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--r-box);
+}
+.feed-url__label { font-size: var(--fs-md); font-weight: 700; color: var(--brand); flex: 0 0 auto; }
+.feed-url__code {
+  flex: 1 1 260px;
+  min-width: 0;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+/* ── 详情页 ──────────────────────────── */
+/* 详情页把右侧链接组也塞进这一行：换行后靠 row-gap 不挤在一起，align-items 免得胶囊被拉高 */
+.crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; row-gap: var(--gap-head-bottom); font-size: var(--fs-md); line-height: var(--lh-tight); color: var(--muted); margin: var(--gap-head-top) 0 var(--gap-head-bottom); }
+/* 面包屑链接是次要灰；右侧那组用 :not() 排除——.crumb a 权重更高，否则它会把同一组链接染灰 */
+.crumb a:not(.page__invite):not(.page__hot) { color: var(--muted); }
+.crumb a:not(.page__invite):not(.page__hot):hover { color: var(--brand); }
+
+.detail {
+  display: flex;
+  gap: 20px;
+  padding: var(--pad-card);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+}
+/* 宽度取宫格卡片的计算宽度，海报与首页卡片完全同尺寸 */
+.detail__media { flex: 0 0 var(--tile-w); display: flex; flex-direction: column; gap: 12px; }
+/* 详情页海报：版式已在上面 .tile__poster, .poster 里与卡片海报统一 */
+.poster { object-fit: cover; }
+/* 二维码框与海报左右边线对齐 */
+.qrbox { width: 100%; border: 1px solid var(--border); border-radius: var(--r-box); padding: 8px; text-align: center; }
+.qrbox__img { width: 100%; max-width: 150px; height: auto; aspect-ratio: 1 / 1; display: block; margin: 0 auto; }
+.qrbox__cap { font-size: var(--fs-sm); color: var(--muted); margin-top: 6px; }
+.qrbox__switch { display: flex; gap: 6px; margin-top: 8px; }
+/* 触屏端把「打开转存」放大成整行，方便直接拉起网盘 App。
+   海报旁的二维码在手机/平板上也保留：用户会用另一台设备扫码（2026-11-16 按人工指令恢复，
+   撤销 f3f9cde 的 display:none）。窄屏横排布局见下方媒体查询的「海报 | 二维码」。
+   下方分享区 .share__hint 的微信分享码仍由 app.js 按触屏判定隐藏，口径不变 */
+@media (hover: none) and (pointer: coarse) {
+  .linkrow .btn--primary { flex: 1 1 100%; padding: 10px 16px; font-size: var(--fs-md); text-align: center; }
+}
+
+.detail__main { flex: 1; min-width: 0; }
+/* 详情页同分类翻页：方向词与标题同一行，首尾缺的一侧整块不输出，单条时自然占满整行 */
+.pager { display: flex; gap: 10px; margin-top: 16px; }
+.pager__item {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: baseline; gap: 8px;
+  padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-box);
+  background: var(--card); color: inherit; text-decoration: none;
+}
+.pager__item:hover { border-color: var(--brand); background: var(--fill-hover); }
+.pager__dir { flex: none; font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
+.pager__title { flex: 0 1 auto; min-width: 0; font-size: var(--fs-md); color: var(--brand); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pager__item--prev { justify-content: flex-start; }
+.pager__item--next { justify-content: flex-end; }
+/* 分享按钮：与上方转存链接区隔开一行，展开后「分享」与社交按钮同在一行 */
+.detail__share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.share__panel { display: contents; }
+/* 分享区内按钮字号放大（覆盖全局 chip 的 .btn--mini），更易读 */
+.detail__share .btn--mini { display: inline-flex; align-items: center; gap: 5px; font-size: var(--fs-base); padding: 6px 12px; line-height: var(--lh-body); }
+.share__hint { margin: 0; font-size: var(--fs-base); color: var(--muted); display: flex; align-items: center; gap: 10px; flex-basis: 100%; }
+/* hidden 属性挡不住 display:flex，要显式压掉（移动端只藏二维码这行，复制按钮留着） */
+.share__hint[hidden] { display: none !important; }
+.share__qr { width: 96px; height: 96px; flex: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-box); padding: 4px; }
+
+.detail__title { font-size: var(--fs-h1); line-height: var(--lh-tight); margin: 0 0 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.detail__desc { margin: 0 0 16px; white-space: pre-wrap; }
+/* 资源信息表：分类 / 年份 / 入库 / 标签 / 转存来源，一行一项，扫一眼就够 */
+.facts { width: 100%; margin: 0 0 16px; border-collapse: collapse; font-size: var(--fs-base); }
+.facts th, .facts td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.facts th { width: 84px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.facts tr:last-child th, .facts tr:last-child td { border-bottom: 0; }
+/* 浏览量行：计数在左、推广链接靠右，同一行 */
+.facts__views { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+
+/* 文件清单：files.* 的真实规格表复用 .facts；区块间距与简介衔接。
+   目录树定宽滚动，是只有站长能搬出来的内容，视觉上与正文区分开 */
+.files { margin: 4px 0 16px; }
+.files h2 { font-size: var(--fs-md); margin: 0 0 8px; }
+.files .facts { margin-bottom: 8px; }
+.files__tree {
+  margin: 0; padding: 10px 14px; overflow: auto; max-height: 360px;
+  background: var(--fill-soft); border: 1px solid var(--border); border-radius: var(--r-box);
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  font-size: var(--fs-sm); line-height: var(--lh-mono); white-space: pre; color: var(--text);
+}
+
+.links { display: flex; flex-direction: column; gap: 8px; }
+.linkrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-box);
+}
+.linkrow__name { font-weight: 700; color: var(--brand); font-size: var(--fs-md); flex: 0 0 auto; }
+.linkrow__url {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.linkrow__code { flex: 0 0 auto; font-size: var(--fs-md); color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.linkrow__code b { color: var(--text); }
+
+/* 等宽文本（链接地址 / 订阅地址）统一字体与字号 */
+.linkrow__url, .feed-url__code { font-family: var(--font-mono); font-size: var(--fs-sm); }
+
+/* 详情页反馈条上方的光鸭邀请卡：价格签式徽章 + 醒目文案，和兜底反馈条拉开层次 */
+.detail__promo { margin: 0 0 10px; }
+.detail__promo-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--brand);
+  border-radius: var(--r-box);
+  background: var(--brand-soft);
+  color: var(--brand); text-decoration: none;
+  line-height: var(--lh-tight);
+}
+.detail__promo-link:hover { background: var(--fill-hover); text-decoration: none; }
+.detail__promo-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--brand);
+  color: var(--surface);
+  font-size: var(--fs-sm); font-weight: 700; line-height: var(--lh-tight);
+}
+.detail__promo-text { font-size: var(--fs-lg); font-weight: 700; color: var(--brand); }
+
+/* 详情页反馈条：链接失效 / 资源有误的出口，紧跟在转存链接下面。
+   用虚线框 + 中性底与上面的 .linkrow 拉开层次——它是兜底，不是主操作 */
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--r-box);
+  background: var(--fill-soft);
+}
+.feedback__hint { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.feedback__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.feedback__row .btn { display: inline-flex; align-items: center; gap: 5px; }
+/* 反馈条与分享区共用同一套按钮图标规格 */
+.feedback__icon, .share__icon { display: block; width: 15px; height: 15px; color: var(--contact-icon); }
+
+/* ── 按钮 ────────────────────────────── */
+/* 普通按钮与二维码切换按钮同规格，只在下面各留一点差异 */
+.btn, .qrbtn {
+  padding: 5px 12px;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  cursor: pointer;
+  line-height: var(--lh-ctl);
+}
+.btn { flex: 0 0 auto; }
+.btn:hover { text-decoration: none; border-color: var(--brand); color: var(--brand); }
+.btn--primary { background: var(--brand); border-color: var(--brand); color: var(--surface); }
+.btn--primary:hover { color: var(--surface); opacity: .9; }
+.btn--mini { padding: 1px 6px; font-size: var(--fs-xs); line-height: var(--lh-chip); }
+/* 首页「查看全部 N 个资源」与分类页「加载更多（剩余 N）」：加粗放大做主行动入口，PC/窄屏同规格 */
+.btn--more {
+  display: block;
+  width: 100%;
+  margin: 14px 0 4px;
+  padding: 14px;
+  color: var(--brand);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  text-align: center;
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+.btn--more:hover { background: var(--fill-hover); }
+/* 二维码切换按钮：撑满半栏，未选中的一组比 .btn 更弱一点 */
+.qrbtn { flex: 1; padding: 5px 0; color: var(--muted); }
+.qrbtn.is-on { color: var(--brand); border-color: var(--brand); font-weight: 600; }
+
+/* 搜索结果容器：显隐由 hidden 控制，空内容时不占位 */
+.results:empty { display: none; }
+.results__hint { font-size: var(--fs-sm); color: var(--muted); padding: 4px 2px 10px; }
+
+/* ── 热门资源榜（/hot/）───────────────── */
+.hot { margin-top: var(--gap-head-bottom); }
+.hot__bar { display: flex; align-items: center; gap: 8px; margin: 14px 0; }
+.hot__label { color: var(--muted); font-size: var(--fs-sm); }
+.hot__bar .btn.is-on { background: var(--brand); border-color: var(--brand); color: var(--surface); }
+.hot__list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--r-box); overflow: hidden; }
+.hot__item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.hot__item:last-child { border-bottom: none; }
+.hot__rank { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--r-pill); background: var(--fill-soft); color: var(--muted); font-weight: 700; font-size: var(--fs-sm); }
+/* 前三名金 / 银 / 铜：榜单专用色，已收进 :root 令牌 */
+.hot__rank--top1 { background: var(--rank-gold); color: var(--surface); }
+.hot__rank--top2 { background: var(--rank-silver); color: var(--surface); }
+.hot__rank--top3 { background: var(--rank-bronze); color: var(--surface); }
+.hot__main { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.hot__title { font-weight: 600; color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hot__title:hover { text-decoration: underline; }
+.hot__cat { flex: none; font-size: var(--fs-xs); color: var(--muted); background: var(--fill-soft); padding: 1px 7px; border-radius: var(--r-pill); }
+.hot__pv, .hot__uv { flex: none; font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
+.hot__uv { width: 48px; text-align: right; }
+.hot__empty { padding: 18px 14px; color: var(--muted); font-size: var(--fs-sm); }
+.hot__note { margin-top: 12px; font-size: var(--fs-sm); color: var(--muted); line-height: var(--lh-base); }
+
+/* ── 404 页 ──────────────────────────── */
+.nf { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 0 6px; text-align: center; }
+.nf__art { width: 240px; max-width: 100%; height: auto; }
+.nf__code { margin: 0; font-size: clamp(var(--fs-brand), 14vw, var(--fs-display)); line-height: var(--lh-flat); font-weight: 700; color: var(--brand); letter-spacing: 2px; }
+.nf__title { margin: 0; font-size: var(--fs-xl); font-weight: 600; color: var(--text); }
+.nf__desc { margin: 0; max-width: 520px; }
+.nf__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0 0; }
+.nf__acts .btn { padding: 7px 16px; font-size: var(--fs-md); }
+/* 「大家在找」标签行：胶囊直接复用分类栏的 .cat，形状与其它页面一致 */
+.nf__tags { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 12px 0 0; }
+.nf__tagslabel { font-size: var(--fs-sm); color: var(--muted); }
+
+/* ── 页脚 ────────────────────────────── */
+/* 页脚本身也带 .wrap，横向间距由 .wrap 提供，这里不再重复加 padding，否则会比其他区块窄一圈 */
+.foot { padding: 28px 0 40px; text-align: center; }
+.foot p { margin: 0; font-size: var(--fs-base); color: var(--muted); line-height: var(--lh-body); }
+/* .foot p 把 margin 归零了，这里补标签名把特异性提到持平、靠后来者取胜，不用 !important */
+p.foot__icp { margin-top: 4px; }
+p.foot__contact { margin-top: 8px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.foot__contact a, .foot__contact span { display: inline-flex; align-items: center; padding: 3px; border-radius: var(--r-tag); color: var(--contact-icon); text-decoration: none; }
+.foot__contact a:hover { color: var(--contact-icon-hover); background: var(--fill-hover); }
+/* 页脚导航：网站首页 | 关于本站 | 网站地图 | RSS订阅 */
+.foot__nav { margin: 0 0 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-size: var(--fs-base); }
+.foot__nav a { color: var(--muted); text-decoration: none; }
+.foot__nav a:hover { color: var(--brand); text-decoration: underline; }
+.foot__nav a[aria-current="page"] { color: var(--brand); font-weight: 600; }
+.foot__sep { color: var(--border); font-size: var(--fs-xs); user-select: none; }
+.foot__icon { display: block; width: 17px; height: 17px; transition: transform .15s ease; }
+.foot__contact a:hover .foot__icon { transform: translateY(-1px); }
+
+/* 失效资源（dead:true）：顶部告警横幅 + 转存区灰化禁点 */
+.dead-banner { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: var(--r-box); background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); font-size: var(--fs-base); line-height: var(--lh-body); }
+.detail--dead .detail__media, .detail--dead .links { opacity: .45; filter: grayscale(.5); }
+.detail--dead .detail__media a, .detail--dead .detail__media button, .detail--dead .links a, .detail--dead .links button { pointer-events: none; }
+
+/* ── 移动端 ──────────────────────────── */
+/* 窄屏逐级减列：5 → 4 → 3 → 2；断点只调 --cols / --gap-x，
+   宫格卡片与详情页海报宽度会自动跟着变 */
+@media (max-width: 1000px) {
+  :root { --cols: 4; }
+  /* 首页每类只留一行：4 列屏藏掉第 5 张及以后 */
+  .home-cat__grid > .tile-item:nth-child(n+5) { display: none; }
+  .grid--fit > .tile-item:nth-child(4n+1):nth-last-child(-n+3),
+  .grid--fit > .tile-item:nth-child(4n+1):nth-last-child(-n+3) ~ .tile-item { display: none; }
+}
+@media (max-width: 820px) {
+  :root { --cols: 3; --gap-x: 10px; --gap-y: 14px; }
+  /* 3 列屏留 3 张（后面两条断点同样向下覆盖，越窄藏得越多） */
+  .home-cat__grid > .tile-item:nth-child(n+4) { display: none; }
+  .grid--fit > .tile-item:nth-child(3n+1):nth-last-child(-n+2),
+  .grid--fit > .tile-item:nth-child(3n+1):nth-last-child(-n+2) ~ .tile-item { display: none; }
+}
+@media (max-width: 480px) {
+  :root { --cols: 2; }
+  /* 2 列屏留 2 张 */
+  .home-cat__grid > .tile-item:nth-child(n+3) { display: none; }
+  .grid--fit > .tile-item:nth-child(2n+1):nth-last-child(-n+1),
+  .grid--fit > .tile-item:nth-child(2n+1):nth-last-child(-n+1) ~ .tile-item { display: none; }
+}
+
+/* 窄屏两个两列栅格收成一列：标签卡片墙与 noscript 索引清单 */
+@media (max-width: 560px) {
+  .taglist { grid-template-columns: repeat(2, 1fr); }
+  .ns { grid-template-columns: 1fr; }
+}
+
+/* 窄屏整体降一档：只重设字号 / 行高令牌，不逐个元素覆盖，避免漏改 */
+@media (max-width: 640px) {
+  :root {
+    /* 站名降到 20px 与移动端主标题同档，不再缩到正文那档（撑不起品牌） */
+    --fs-brand: 20px;
+    --fs-h1: 20px;
+    --fs-h2: 18px;
+    --fs-lg: 15px;
+    --lh-body: 1.75;
+  }
+  .detail { flex-direction: column; }
+  .detail__media { flex: 0 0 auto; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 14px; }
+  /* 媒体列窄屏变横排（海报|二维码）；二维码下的推广位在窄屏会独占一行挡在正文前，直接隐藏 */
+  .promo--qr { display: none; }
+  /* 翻页块窄屏收成一列：上一个靠左、下一个靠右，保持与桌面一致的镜像关系 */
+  .pager { flex-direction: column; }
+  .poster { width: 150px; }
+  .qrbox { flex: 1; width: auto; }
+  .linkrow__url { flex-basis: 100%; }
+  /* 390px 屏顶栏只有 358px 可用，站名放大后靠这两处把空间还回来 */
+  .top__logo { width: 28px; height: 28px; margin-right: 8px; vertical-align: -5px; }
+  .top__search { max-width: 150px; }
+  /* iOS 聚焦字号 <16px 的输入框会自动放大页面；--fs-input 恒为 16px，窄屏不降档 */
+  .top__search input { font-size: var(--fs-input); }
+  /* 标题栏邀请组：窄屏独占一行、左对齐，避免胶囊右飘、热榜错行导致的参差 */
+  .page__aside { flex-basis: 100%; margin-left: 0; }
+  /* 公告升到 14px 后文案变长：窄屏让它独占一行、热榜另起一行，避免互相挤行；
+     字号变量不在此断点重定义，移动端同样是 14px / 13px，不会被打回 */
+  .page__notice { flex-basis: 100%; }
+}
+
+/* ============================================================================
+   联盟推广位（衡天云 affiliate）：图片链接，rel=sponsored。
+   不抢首屏、不模仿 AdSense 广告，集中在页脚 / 首页顶部 / 详情页底部。
+   ============================================================================ */
+.promo { margin: 16px 0; text-align: center; line-height: var(--lh-0); }
+.promo__link { display: inline-block; line-height: var(--lh-0); }
+.promo__img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--r-poster);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+/* 页脚全站条：640×60，置于页脚导航之上；下边距收为 0，紧跟的 .foot 单独收紧上内边距 */
+.promo--footer { margin: 8px 0 0; }
+.promo--footer .promo__img { width: 100%; max-width: 640px; }
+.promo--footer + .foot { padding-top: 12px; }
+/* 详情页二维码下方的推广位：跟随媒体列宽（桌面 ≈218px），与二维码框同宽对齐 */
+.promo--qr { margin: 0; }
+.promo--qr .promo__img { width: 100%; }

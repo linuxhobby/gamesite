@@ -1,0 +1,46 @@
+title: 游戏资源索引站
+description: 游戏介绍、海报与夸克网盘分享链接，打开即用，扫码转存
+# 站点域名（可选）：写进 canonical / OG / sitemap
+# 不配则用环境变量 BASE_URL，缺省回退 https://example.com
+# 换域名用 BASE_URL=... npm run build，或在这里写 baseUrl: https://新域名
+# 首页 SEO 文案（可选，不填则回退用站名与站描述）；{categories} = 分类列表
+# 对外文案不写资源总数：每天入库都会变，站外分享卡与搜索快照会长期缓存过期数字。
+homeTitle: 游戏资源索引站 - 游戏介绍 · 海报 · 夸克网盘分享
+homeDesc: 收录{categories}资源，每款游戏附带介绍、海报与夸克网盘分享链接，扫码即存
+homeH1: 游戏资源 · 按平台浏览
+# 首页分区展示（本站单分类，首页即游戏区）
+homePerCategory: 20
+homeCatOrder: fixed
+disclaimer: 本站仅提供资源索引，所有文件均存放于第三方网盘，如有侵权请联系删除
+# 站长平台验证（可选）：填了就在每个页面的 <head> 输出对应的验证 meta。
+verification: {}
+# 分类标签栏顺序（本站只有一个分类：游戏）
+categories:
+  - 游戏
+# 分类 → URL 别名。详情页 /game/<id>/，分类页 /game/。
+# 这是长期契约：改动已收录路径要配 301 跳转，否则丢排名。
+slugs:
+  游戏: game
+# 标签聚合页配置（tagMin / tagExclude / tagSlugs）在同目录的 tags.yaml
+# 平台词表：数据里 tags 同时含平台与类型，这里列出平台标签用于首页快捷入口与详情页分栏展示
+# 新增平台要同时在 tags.yaml 的 tagSlugs 里配英文别名（URL 长期契约，只增不改）
+platformTags: [PC, PS, Switch, 手机]
+# 类型词表（展示用，标签页由 tags.yaml 的 tagMin 自动决定）
+genreTags: [角色扮演, 动作, 冒险, 策略, 模拟, 休闲, 独立, 射击, 竞速, 格斗, 解谜, 恐怖, 体育, 沙盒, Roguelike]
+# 页脚访问统计：local = 本地统计（VPS 解析 nginx 日志生成 /stats.json）；留空则不显示
+stats: local
+# 详情页反馈条：转存链接下方显示反馈入口，是链接失效反馈的落点
+detailFeedback: true
+# 首页 / 分类页首屏渲染条数，其余由「加载更多」渲染（宫格建议 12 的倍数）
+pageSize: 35
+# 联盟推广关闭（gamesite 初期不接推广）
+promo:
+  enabled: false
+  brand: 衡天云
+  activityHref: https://www.htstack.com/activity/act_openyear.shtml?aff=31743
+  registerHref: https://my.htstack.com/aff.php?aff=31743
+  text: 海外云服务器12元/月起
+  defaultHref: activity
+# 标题栏公告：关闭
+notice:
+  enabled: false

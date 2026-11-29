@@ -1,0 +1,52 @@
+# 标签聚合页配置（/tag/<slug>/）
+# 与站点设置分开：site.yaml 建站定一次，这个跟着内容长，维护节奏不同。
+
+# 一个标签至少挂多少资源才建页（避免造出单条垃圾页）
+tagMin: 3
+
+# 不建页的标签（与分类同名的自动不出页）
+tagExclude: []
+
+# 标签页与分类页的近重复阈值。本站单分类，标签是主筛选维度，关掉告警。
+tagOverlapMax: 1
+
+# 与 tagExclude 不同：建页，只是不告警
+tagOverlapAllow: []
+
+# ⚠️ 只增不改：改别名 = 换 URL，已收录的页面会丢排名。
+# 键必须与 collectTags() 选出的显示名完全一致（区分大小写，含空格）。
+tagSlugs:
+  # ── 平台 ──
+  PC: pc
+  PS: ps
+  Switch: switch
+  手机: mobile
+  # ── 类型 ──
+  角色扮演: rpg
+  动作: action
+  冒险: adventure
+  策略: strategy
+  模拟: simulation
+  休闲: casual
+  独立: indie
+  射击: shooter
+  竞速: racing
+  格斗: fighting
+  解谜: puzzle
+  恐怖: horror
+  体育: sports
+  沙盒: sandbox
+  Roguelike: roguelike
+
+# 同义标签归一：key 是旧写法，value 是保留的规范写法。
+# 数据层不必批量改，在脚本层归一才不会复发。
+tagAliases:
+  Windows: PC
+  电脑: PC
+  PlayStation: PS
+  PS4: PS
+  PS5: PS
+  "Nintendo Switch": Switch
+  安卓: 手机
+  iOS: 手机
+  RPG: 角色扮演

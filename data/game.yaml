@@ -1,0 +1,78 @@
+# 游戏资源（5 条）数据（示例）
+# 字段说明见 README.md「数据规范」。id 一旦定下不改（详情页 URL = /game/<id>/）。
+# quark_url 填夸克分享链接；多平台资源用 tags 标注（PC / PS / Switch / 手机）。
+# platform 与 genre 都进 tags：平台标签由 config/tags.yaml 的 tagSlugs 决定 URL。
+- id: g-0001
+  title: 空洞骑士
+  category: 游戏
+  tags: [PC, Switch, 动作, 独立, 类银河恶魔城]
+  description: 一款手绘风格的 2D 动作冒险游戏。玩家扮演一名小骑士，在昆虫王国「圣巢」中探索幽暗的洞穴、废墟与古城，用骨钉与法术击败强敌，逐步揭开王国衰落背后的秘密。地图庞大且相互连通，隐藏通道、支线 NPC 与秘密 Boss 等待发掘，战斗强调精准闪避与耐心，配合丰富的护符系统可搭配出截然不同的流派。
+  date: 2017
+  added: "2026-11-29 10:00"
+  image: g-0001.jpg
+  quark_url: https://pan.quark.cn/s/0000000000000000
+  files:
+    count: 1
+    size: 1.2 GB
+    format: ZIP
+    packed: true
+
+- id: g-0002
+  title: 星露谷物语
+  category: 游戏
+  tags: [PC, Switch, 手机, 模拟, 角色扮演, 独立]
+  description: 一款开放式乡村生活模拟游戏。玩家继承爷爷留下的老旧农场，在鹈鹕镇开始全新的生活：开垦土地、种植作物、饲养动物、钓鱼采矿，与镇上居民建立友谊乃至爱情。游戏节奏自由，没有强制目标，四季更替带来不同的作物与活动，还有矿洞探险、社区中心重建等长期内容，适合放松身心的休闲玩家。
+  date: 2016
+  added: "2026-11-29 10:05"
+  image: g-0002.jpg
+  quark_url: https://pan.quark.cn/s/0000000000000001
+  files:
+    count: 1
+    size: 480 MB
+    format: ZIP
+    packed: true
+
+- id: g-0003
+  title: 哈迪斯
+  category: 游戏
+  tags: [PC, Switch, 动作, Roguelike, 独立]
+  description: 一款以希腊神话为题材的 Roguelike 动作游戏。玩家扮演冥界王子扎格列欧斯，使用多种武器与祝福组合一次次逃离地狱，每次死亡都会推进剧情并解锁新的能力与角色对话。战斗节奏爽快， weapon 与神祇祝福的随机组合让每一局都不同，精美的手绘美术与全配音叙事把「逃家」这件事讲得既幽默又动人。
+  date: 2020
+  added: "2026-11-29 10:10"
+  image: g-0003.jpg
+  quark_url: https://pan.quark.cn/s/0000000000000002
+  files:
+    count: 1
+    size: 900 MB
+    format: ZIP
+    packed: true
+
+- id: g-0004
+  title: 蔚蓝
+  category: 游戏
+  tags: [PC, PS, Switch, 平台跳跃, 独立]
+  description: 一款像素风的硬核平台跳跃游戏。玩家扮演少女玛德琳攀登塞莱斯特山，在数百个精心设计的关卡中冲刺、攀墙、二段跳，挑战极限操作。游戏以「每一次失败都是学习」为核心，死亡后瞬间重生，鼓励玩家反复尝试；沿途的剧情与日记细腻地探讨了焦虑、自我怀疑与成长，配合层层递进的难度曲线与动人配乐，是平台跳跃游戏的标杆之作。
+  date: 2018
+  added: "2026-11-29 10:15"
+  image: g-0004.jpg
+  quark_url: https://pan.quark.cn/s/0000000000000003
+  files:
+    count: 1
+    size: 320 MB
+    format: ZIP
+    packed: true
+
+- id: g-0005
+  title: 博德之门 3
+  category: 游戏
+  tags: [PC, PS, 角色扮演, 策略]
+  description: 一款基于龙与地下城 5e 规则的经典 CRPG 续作。玩家与同伴在被灵吸怪寄生后踏上旅途，通过回合制战斗、技能检定与关键对话选择决定故事的走向。游戏提供极高的自由度：从战斗策略到角色养成，从支线任务到浪漫关系，几乎每个决定都会产生连锁反应。庞大的主线剧情、全语音演出与深度的队伍互动，让它成为近年来最受欢迎的 RPG 之一。
+  date: 2023
+  added: "2026-11-29 10:20"
+  image: g-0005.jpg
+  quark_url: https://pan.quark.cn/s/0000000000000004
+  files:
+    count: 1
+    size: 120 GB
+    format: ZIP
+    packed: true

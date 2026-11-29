@@ -1,0 +1,6 @@
+# 数据文件是纯文本；Windows 自动化机与 macOS 共用这份仓库，统一 LF 避免 CRLF/LF 混排。
+# 显式属性优先于各机 core.autocrlf；仓库里现有 blob 已是 LF，加这行不产生任何内容 diff。
+data/*.yaml text eol=lf
+
+# 机器人（QQ/TG）代码已于 2026-11-12 迁出本站仓库至私有仓 mybot，
+# 原先针对 bot/*.vbs（GBK+CRLF）、bot/*.bat、bot/*.hta 的行尾与编码规则一并随之移除。
