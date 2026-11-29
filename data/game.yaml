@@ -1,78 +1,380 @@
-# 游戏资源（5 条）数据（示例）
-# 字段说明见 README.md「数据规范」。id 一旦定下不改（详情页 URL = /game/<id>/）。
-# quark_url 填夸克分享链接；多平台资源用 tags 标注（PC / PS / Switch / 手机）。
-# platform 与 genre 都进 tags：平台标签由 config/tags.yaml 的 tagSlugs 决定 URL。
 - id: g-0001
+  title: 艾尔登法环
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 动作
+    - 角色扮演
+    - 沙盒
+  description: FromSoftware 打造的开放世界魂系动作 RPG。玩家作为「褪色者」在交界地探索广袤地图，挑战强大的 Boss，收集碎片王朝的线索。战斗继承魂系列高难度与精准判定，同时加入骨灰召唤与潜行选项，给不同风格的玩家以通关路径。地图设计层层嵌套，地下城与地表相互连通，配合碎片化叙事与极具辨识度的美术风格，是近年最受瞩目的动作角色扮演游戏之一。
+  date: 2022
+  added: 2026-11-29 09:00
+  image: g-0001.jpg
+  quark_url: https://pan.quark.cn/s/simulated0001
+  files:
+    count: 1
+    size: 90 GB
+    format: ZIP
+    packed: true
+- id: g-0002
+  title: 赛博朋克 2077
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - 角色扮演
+    - 动作
+    - 沙盒
+  description: CD Projekt RED 开发的开放世界 RPG，舞台是未来都市夜之城。玩家扮演雇佣兵 V，在巨型企业、街头帮派与神经网络的夹缝中求生。游戏以极高的自由度著称：主线多结局、支线任务网络庞大，第一人称视角搭配丰富的义体改造与武器系统，让玩家用多种方式完成任务。画面表现与城市细节令人惊叹，是次世代游戏画质的标杆之一。
+  date: 2020
+  added: 2026-11-29 09:05
+  image: g-0002.jpg
+  quark_url: https://pan.quark.cn/s/simulated0002
+  files:
+    count: 1
+    size: 70 GB
+    format: ZIP
+    packed: true
+- id: g-0003
+  title: 博德之门 3
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - 角色扮演
+    - 策略
+  description: 基于龙与地下城 5e 规则的经典 CRPG 续作。玩家与同伴在被灵吸怪寄生后踏上旅途，通过回合制战斗、技能检定与关键对话选择决定故事的走向。游戏提供极高的自由度：从战斗策略到角色养成，从支线任务到浪漫关系，几乎每个决定都会产生连锁反应。庞大的主线剧情、全语音演出与深度的队伍互动，让它成为近年来最受欢迎的 RPG 之一。
+  date: 2023
+  added: 2026-11-29 09:10
+  image: g-0003.jpg
+  quark_url: https://pan.quark.cn/s/simulated0003
+  files:
+    count: 1
+    size: 120 GB
+    format: ZIP
+    packed: true
+- id: g-0004
+  title: 只狼：影逝二度
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 动作
+    - 冒险
+  description: FromSoftware 以日本战国为背景打造的硬核动作游戏。玩家扮演忍者「狼」，为夺回被掳走的主人踏上复仇之路。核心玩法围绕「弹反」机制展开：精准格挡可以削减敌人躯干值并创造处决机会，鼓励玩家正面交锋而非一味闪避。关卡设计精巧，垂直地图与钩绳带来高机动性，Boss 战极具挑战与成就感，是动作游戏爱好者的必玩之作。
+  date: 2019
+  added: 2026-11-29 09:15
+  image: g-0004.jpg
+  quark_url: https://pan.quark.cn/s/simulated0004
+  files:
+    count: 1
+    size: 14 GB
+    format: ZIP
+    packed: true
+- id: g-0005
+  title: 荒野大镖客 2
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 动作
+    - 冒险
+    - 沙盒
+  description: Rockstar 打造的西部题材开放世界游戏。玩家扮演范德林德帮派的成员亚瑟·摩根，在 19 世纪末的美国西部经历帮派的兴衰。游戏世界广阔且细节丰富，从雪山草原到城镇沼泽，每个区域都有独特的生态与故事。荣誉系统会根据玩家行为动态调整剧情走向，配合沉浸式的营地生活与全方位的物理模拟，提供了极具代入感的西部体验。
+  date: 2018
+  added: 2026-11-29 09:20
+  image: g-0005.jpg
+  quark_url: https://pan.quark.cn/s/simulated0005
+  files:
+    count: 1
+    size: 120 GB
+    format: ZIP
+    packed: true
+- id: g-0006
+  title: 巫师 3：狂猎
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 角色扮演
+    - 冒险
+    - 沙盒
+  description: CD Projekt RED 开发的开放世界 RPG，改编自波兰作家安德烈·萨普科夫斯基的小说。玩家扮演猎魔人杰洛特，在战争与怪物横行的大陆上寻找养女希里。游戏拥有庞大的主线与支线剧情，选择会影响角色命运与世界走向。两个资料片「石之心」与「血与酒」同样广受好评，加上丰富的炼金术、剑术与法印系统，是 RPG 历史上的里程碑之作。
+  date: 2015
+  added: 2026-11-29 09:25
+  image: g-0006.jpg
+  quark_url: https://pan.quark.cn/s/simulated0006
+  files:
+    count: 1
+    size: 50 GB
+    format: ZIP
+    packed: true
+- id: g-0007
   title: 空洞骑士
   category: 游戏
-  tags: [PC, Switch, 动作, 独立, 类银河恶魔城]
+  tags:
+    - PC
+    - Switch
+    - 动作
+    - 独立
+    - 类银河恶魔城
   description: 一款手绘风格的 2D 动作冒险游戏。玩家扮演一名小骑士，在昆虫王国「圣巢」中探索幽暗的洞穴、废墟与古城，用骨钉与法术击败强敌，逐步揭开王国衰落背后的秘密。地图庞大且相互连通，隐藏通道、支线 NPC 与秘密 Boss 等待发掘，战斗强调精准闪避与耐心，配合丰富的护符系统可搭配出截然不同的流派。
   date: 2017
-  added: "2026-11-29 10:00"
-  image: g-0001.jpg
-  quark_url: https://pan.quark.cn/s/0000000000000000
+  added: 2026-11-29 10:00
+  image: g-0007.jpg
+  quark_url: https://pan.quark.cn/s/simulated0007
   files:
     count: 1
     size: 1.2 GB
     format: ZIP
     packed: true
-
-- id: g-0002
+- id: g-0008
   title: 星露谷物语
   category: 游戏
-  tags: [PC, Switch, 手机, 模拟, 角色扮演, 独立]
+  tags:
+    - PC
+    - Switch
+    - 手机
+    - 模拟
+    - 角色扮演
+    - 独立
   description: 一款开放式乡村生活模拟游戏。玩家继承爷爷留下的老旧农场，在鹈鹕镇开始全新的生活：开垦土地、种植作物、饲养动物、钓鱼采矿，与镇上居民建立友谊乃至爱情。游戏节奏自由，没有强制目标，四季更替带来不同的作物与活动，还有矿洞探险、社区中心重建等长期内容，适合放松身心的休闲玩家。
   date: 2016
-  added: "2026-11-29 10:05"
-  image: g-0002.jpg
-  quark_url: https://pan.quark.cn/s/0000000000000001
+  added: 2026-11-29 10:05
+  image: g-0008.jpg
+  quark_url: https://pan.quark.cn/s/simulated0008
   files:
     count: 1
     size: 480 MB
     format: ZIP
     packed: true
-
-- id: g-0003
+- id: g-0009
   title: 哈迪斯
   category: 游戏
-  tags: [PC, Switch, 动作, Roguelike, 独立]
-  description: 一款以希腊神话为题材的 Roguelike 动作游戏。玩家扮演冥界王子扎格列欧斯，使用多种武器与祝福组合一次次逃离地狱，每次死亡都会推进剧情并解锁新的能力与角色对话。战斗节奏爽快， weapon 与神祇祝福的随机组合让每一局都不同，精美的手绘美术与全配音叙事把「逃家」这件事讲得既幽默又动人。
+  tags:
+    - PC
+    - Switch
+    - 动作
+    - Roguelike
+    - 独立
+  description: 一款以希腊神话为题材的 Roguelike 动作游戏。玩家扮演冥界王子扎格列欧斯，使用多种武器与祝福组合一次次逃离地狱，每次死亡都会推进剧情并解锁新的能力与角色对话。战斗节奏爽快，武器与神祇祝福的随机组合让每一局都不同，精美的手绘美术与全配音叙事把「逃家」这件事讲得既幽默又动人。
   date: 2020
-  added: "2026-11-29 10:10"
-  image: g-0003.jpg
-  quark_url: https://pan.quark.cn/s/0000000000000002
+  added: 2026-11-29 10:10
+  image: g-0009.jpg
+  quark_url: https://pan.quark.cn/s/simulated0009
   files:
     count: 1
     size: 900 MB
     format: ZIP
     packed: true
-
-- id: g-0004
+- id: g-0010
   title: 蔚蓝
   category: 游戏
-  tags: [PC, PS, Switch, 平台跳跃, 独立]
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 平台跳跃
+    - 独立
   description: 一款像素风的硬核平台跳跃游戏。玩家扮演少女玛德琳攀登塞莱斯特山，在数百个精心设计的关卡中冲刺、攀墙、二段跳，挑战极限操作。游戏以「每一次失败都是学习」为核心，死亡后瞬间重生，鼓励玩家反复尝试；沿途的剧情与日记细腻地探讨了焦虑、自我怀疑与成长，配合层层递进的难度曲线与动人配乐，是平台跳跃游戏的标杆之作。
   date: 2018
-  added: "2026-11-29 10:15"
-  image: g-0004.jpg
-  quark_url: https://pan.quark.cn/s/0000000000000003
+  added: 2026-11-29 10:15
+  image: g-0010.jpg
+  quark_url: https://pan.quark.cn/s/simulated0010
   files:
     count: 1
     size: 320 MB
     format: ZIP
     packed: true
-
-- id: g-0005
-  title: 博德之门 3
+- id: g-0011
+  title: 泰拉瑞亚
   category: 游戏
-  tags: [PC, PS, 角色扮演, 策略]
-  description: 一款基于龙与地下城 5e 规则的经典 CRPG 续作。玩家与同伴在被灵吸怪寄生后踏上旅途，通过回合制战斗、技能检定与关键对话选择决定故事的走向。游戏提供极高的自由度：从战斗策略到角色养成，从支线任务到浪漫关系，几乎每个决定都会产生连锁反应。庞大的主线剧情、全语音演出与深度的队伍互动，让它成为近年来最受欢迎的 RPG 之一。
-  date: 2023
-  added: "2026-11-29 10:20"
-  image: g-0005.jpg
-  quark_url: https://pan.quark.cn/s/0000000000000004
+  tags:
+    - PC
+    - Switch
+    - 手机
+    - 沙盒
+    - 动作
+    - 独立
+  description: 一款 2D 沙盒冒险游戏，被玩家称为「2D 版我的世界」。玩家可以挖掘矿石、建造房屋、制作装备，挑战数十个 Boss，探索地表与地下世界。游戏内容极其丰富，拥有上千种物品、多种难度模式与职业体系，更新持续十余年仍不断加入新内容。无论是休闲建造还是硬核战斗，都能找到乐趣，是独立游戏史上最具生命力的作品之一。
+  date: 2011
+  added: 2026-11-29 10:20
+  image: g-0011.jpg
+  quark_url: https://pan.quark.cn/s/simulated0011
   files:
     count: 1
-    size: 120 GB
+    size: 200 MB
+    format: ZIP
+    packed: true
+- id: g-0012
+  title: 杀戮尖塔
+  category: 游戏
+  tags:
+    - PC
+    - Switch
+    - 手机
+    - 策略
+    - Roguelike
+    - 独立
+  description: 一款将卡牌构建与 Roguelike 融合的独立游戏。玩家选择角色后携带初始卡组攀登高塔，每层面临战斗、事件与商店的选择，逐步构筑自己的牌组。不同卡牌之间的联动与遗物效果带来近乎无穷的策略组合，每局都是全新体验。上手简单但深度惊人，推动了整个卡牌 Roguelike 品类的繁荣。
+  date: 2019
+  added: 2026-11-29 10:25
+  image: g-0012.jpg
+  quark_url: https://pan.quark.cn/s/simulated0012
+  files:
+    count: 1
+    size: 500 MB
+    format: ZIP
+    packed: true
+- id: g-0013
+  title: 死亡搁浅
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - 动作
+    - 冒险
+  description: '小岛秀夫离开 Konami 后的首部作品，是一款 unique 的「送货模拟器」式开放世界游戏。玩家扮演快递员山姆·布里吉斯，在被「死亡搁浅」撕裂的美国大陆上穿越险峻地形，把货物送达各个节点城。游戏核心不是战斗而是平衡、路线规划与地形穿越，配合异步在线系统——其他玩家的设施与脚印会出现在你的世界中，形成奇妙的互助感。 '
+  date: 2019
+  added: 2026-11-29 11:00
+  image: g-0013.jpg
+  quark_url: https://pan.quark.cn/s/simulated0013
+  files:
+    count: 1
+    size: 80 GB
+    format: ZIP
+    packed: true
+- id: g-0014
+  title: 传送门 2
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 解谜
+    - 独立
+  description: Valve 开发的第一人称解谜游戏，延续初代的传送门枪机制并加入重力与激光等新元素。玩家在光圈科技实验室中通过放置两道传送门解决空间谜题，配合双人合作模式，体验精心设计的关卡与黑色幽默的剧情。宽敞的测试场地、光桥与推进凝胶等机关让解谜充满惊喜，被广泛认为是史上最出色的解谜游戏之一。
+  date: 2011
+  added: 2026-11-29 11:05
+  image: g-0014.jpg
+  quark_url: https://pan.quark.cn/s/simulated0014
+  files:
+    count: 1
+    size: 10 GB
+    format: ZIP
+    packed: true
+- id: g-0015
+  title: 半条命 2
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 射击
+    - 动作
+  description: Valve 开发的经典第一人称射击游戏。玩家扮演理论物理学家戈登·弗里曼，在黑山研究所事故后卷入对抗外星种族与联合军的斗争。游戏以开创性的物理引擎、 pela 互动叙事与令人难忘的关卡设计著称，从17号城到莱温霍姆的每一段旅程都成为 FPS 历史中的经典篇章。Source 引擎带来的真实物理反馈让玩家能与环境进行前所未有的互动。
+  date: 2004
+  added: 2026-11-29 11:10
+  image: g-0015.jpg
+  quark_url: https://pan.quark.cn/s/simulated0015
+  files:
+    count: 1
+    size: 15 GB
+    format: ZIP
+    packed: true
+- id: g-0016
+  title: 鬼泣 5
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - 动作
+    - 冒险
+  description: 卡普空开发的动作游戏巅峰之作。玩家操控但丁、尼禄与「V」三位角色，用华丽的连招对抗恶魔大军。战斗系统融合各具特色的武器与风格系统，追求高评价的玩家可以在同一场战斗中切换多种武器与技能。画面表现达到系列顶峰，角色动作流畅且富有力量感，配合摇滚乐 soundtrack，带来极致的爽快体验。
+  date: 2019
+  added: 2026-11-29 11:15
+  image: g-0016.jpg
+  quark_url: https://pan.quark.cn/s/simulated0016
+  files:
+    count: 1
+    size: 80 GB
+    format: ZIP
+    packed: true
+- id: g-0017
+  title: 怪物猎人：世界
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 动作
+    - 沙盒
+  description: 卡普空将怪物猎人系列带入高清平台的里程碑之作。玩家在广袤的生态系统中狩猎巨型怪物，通过收集素材打造武器与防具。游戏强调对怪物行为模式的学习与预判，14 种武器各有独特操作逻辑，单人挑战与多人合作都充满乐趣。生态系统模拟让不同怪物之间存在互动，使每次狩猎都充满变数。
+  date: 2018
+  added: 2026-11-29 11:20
+  image: g-0017.jpg
+  quark_url: https://pan.quark.cn/s/simulated0017
+  files:
+    count: 1
+    size: 50 GB
+    format: ZIP
+    packed: true
+- id: g-0018
+  title: 文明 6
+  category: 游戏
+  tags:
+    - PC
+    - PS
+    - Switch
+    - 策略
+    - 沙盒
+  description: Firaxis 开发的回合制策略游戏，玩家从远古时代带领文明走向未来。游戏提供多种胜利方式：科技、文化、宗教、外交与征服，每个文明都有独特能力。六边形网格让城市布局更灵活，而「区域」系统让规划变得更有深度。丰富的领袖性格与动态外交系统让每局游戏都充满变数，是 4X 策略游戏的代表作。
+  date: 2016
+  added: 2026-11-29 11:25
+  image: g-0018.jpg
+  quark_url: https://pan.quark.cn/s/simulated0018
+  files:
+    count: 1
+    size: 12 GB
+    format: ZIP
+    packed: true
+- id: g-0019
+  title: 死亡之门
+  category: 游戏
+  tags:
+    - PC
+    - 动作
+    - Roguelike
+  description: 一款融合 Roguelike 与牌组构建的第一人称射击游戏。玩家在随机生成的地牢中用枪械与法术战斗，通过组合不同的法术卡牌创造出千变万化的攻击方式。游戏节奏极快，强调在失败中不断尝试与发现新组合，每次死亡都能带回新的法术与经验。独特的像素美术与流畅的射击手感让它在同类作品中脱颖而出。
+  date: 2023
+  added: 2026-11-29 12:00
+  image: g-0019.jpg
+  quark_url: https://pan.quark.cn/s/simulated0019
+  files:
+    count: 1
+    size: 1.5 GB
+    format: ZIP
+    packed: true
+- id: g-0020
+  title: 哈迪斯 2
+  category: 游戏
+  tags:
+    - PC
+    - 动作
+    - Roguelike
+    - 独立
+  description: Supergiant Games 打造的神话 Roguelike 续作。玩家扮演冥界公主墨利诺厄，在冥界与地表之间展开新的冒险。初代广受好评的战斗系统全面升级，新增武器形态、完善的祝福系统与更丰富的角色互动。叙事规模更大，角色阵容扩展至超过 30 位可互动角色，配合精美手绘美术与动人音乐，延续了系列的高水准。
+  date: 2024
+  added: 2026-11-29 12:05
+  image: g-0020.jpg
+  quark_url: https://pan.quark.cn/s/simulated0020
+  files:
+    count: 1
+    size: 10 GB
     format: ZIP
     packed: true

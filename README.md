@@ -1,8 +1,8 @@
-# gamesite · 游戏资源索引站
+# gamesite · 玩游吧
 
 纯静态站：YAML 写游戏数据，构建期生成详情页（介绍 / 海报 / 夸克分享二维码）、平台与类型筛选页、搜索索引、SEO 全套。无数据库、无后端、无登录。
 
-- 生产站：部署在 VPS + Nginx（域名待定，构建时用 `BASE_URL` 注入）
+- 主站域名：`https://wanyouba.com`（模拟配置，部署在 VPS + Nginx）
 - 镜像站：https://linuxhobby.github.io/gamesite/ （`noindex`，仅供备用访问）
 
 ## 技术栈

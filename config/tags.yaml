@@ -11,7 +11,9 @@ tagExclude: []
 tagOverlapMax: 1
 
 # 与 tagExclude 不同：建页，只是不告警
-tagOverlapAllow: []
+# PC = 主站绝大多数游戏都支持，与全站列表天然高度重合，但它是核心筛选维度，保留
+tagOverlapAllow:
+  - PC
 
 # ⚠️ 只增不改：改别名 = 换 URL，已收录的页面会丢排名。
 # 键必须与 collectTags() 选出的显示名完全一致（区分大小写，含空格）。
