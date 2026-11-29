@@ -34,14 +34,6 @@ stats: local
 detailFeedback: true
 # 首页 / 分类页首屏渲染条数，其余由「加载更多」渲染（宫格建议 12 的倍数）
 pageSize: 35
-# 联盟推广关闭（gamesite 初期不接推广）
-promo:
-  enabled: false
-  brand: 衡天云
-  activityHref: https://www.htstack.com/activity/act_openyear.shtml?aff=31743
-  registerHref: https://my.htstack.com/aff.php?aff=31743
-  text: 海外云服务器12元/月起
-  defaultHref: activity
 # 标题栏公告：关闭
 notice:
   enabled: false

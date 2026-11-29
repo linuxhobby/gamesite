@@ -4,14 +4,6 @@ import yaml from 'js-yaml';
 
 const NETDISK_PRESETS = [
   { key: 'quark_url', code: 'quark_code', kind: 'quark', name: '夸克网盘' },
-  { key: 'baidu_url', code: 'baidu_code', kind: 'baidu', name: '百度网盘' },
-  { key: 'guangya_url', code: 'guangya_code', kind: 'guangya', name: '光鸭云盘' },
-  { key: 'aliyun_url', code: 'aliyun_code', kind: 'aliyun', name: '阿里云盘' },
-  { key: 'tianyi_url', code: 'tianyi_code', kind: 'tianyi', name: '天翼云盘' },
-  { key: 'uc_url', code: 'uc_code', kind: 'uc', name: 'UC网盘' },
-  { key: 'xunlei_url', code: 'xunlei_code', kind: 'xunlei', name: '迅雷网盘' },
-  { key: '115_url', code: '115_code', kind: '115', name: '115网盘' },
-  { key: 'mobile_url', code: 'mobile_code', kind: 'mobile', name: '移动云盘' },
 ];
 
 // 构建期兜底护栏：只防单条超长撑爆页面，不参与日常口径。
@@ -328,37 +320,6 @@ function parseFiles(raw) {
   return Object.keys(out).length ? out : null;
 }
 
-/** 分类 → data 文件名（不含扩展名）唯一映射：new-resource.js / fill-title.mjs 共用这一份，勿另抄。
- *  数据文件统一用英文/缩写命名（中文文件名在命令行、Git 与部分工具里容易变成转义串）；
- *  未列出的分类按同名文件落到 data/<分类>.yaml */
-export const CATEGORY_FILES = {
-  电影: 'movie',
-  电视剧: 'tv',
-  纪录片: 'documentary',
-  动漫: 'anime',
-  游戏: 'game',
-  软件: 'software',
-  电子书: 'ebook',
-  课程: 'course',
-  其他: 'misc',
-};
-
-/** 标题副标口径：工具/资料类写「原名 - 客观功能描述」，影视类保持纯片名——影视片名会被
- *  scripts/lib/tmdb.mjs 用于剧名检索与季号识别，加副标会打断追更提醒 */
-export const SUBTITLE_CATS = new Set(['游戏', '软件', '电子书', '课程', '其他']);
-
-/** 标题已自带副标的形态（分隔符/括号/圆点/破折号），不再叠加第二段副标：
- *  new-resource.js（入库问询）、skill make-entry.mjs（自动入库强校验）、fill-title.mjs（存量盘点）共用这一份 */
-export const HAS_SUBTITLE_RE = /\s-\s|:\s|：|\(|（|•|—|\s·\s/;
-
-/** 标题已经很长、本身自解释，可不加副标（指挥官口径：电影/电视剧/动漫不用副标；主标题
- *  已经很长的前提下也可以不用）。中文名≥10字 或 任意字符总长≥18（覆盖英文长标题）即视为长标题。
- *  new-resource.js / fill-title.mjs / skill make-entry.mjs 共用此口径。 */
-export function isLongTitle(title) {
-  const s = String(title || '');
-  return (/[\u4e00-\u9fff]/.test(s) ? [...s].length >= 10 : false) || [...s].length >= 18;
-}
-
 export function loadResources(dataDir) {
   if (!fs.existsSync(dataDir)) return [];
   const files = fs.readdirSync(dataDir).filter(isResourceFile).sort();
@@ -373,7 +334,7 @@ export function loadResources(dataDir) {
   return all;
 }
 
-/** 刷新 data/*.yaml 头部注释里的条数（「# 电影资源（239 条）」），数字变了才写回 */
+/** 刷新 data/*.yaml 头部注释里的条数（「# 游戏资源（20 条）」），数字变了才写回 */
 export function syncHeaderCounts(dataDir) {
   if (!fs.existsSync(dataDir)) return [];
   const changed = [];
@@ -421,10 +382,6 @@ export function loadSite(configDir) {
     disclaimer: cfg.disclaimer || '',
     categories: Array.isArray(cfg.categories) ? cfg.categories.map(String) : [],
     icp: cfg.icp || '',
-    // 夸克网盘群：链接 / 群口令 / 二维码，详情页与关于本站、联系我们页共用
-    quarkGroup: cfg.quarkGroup && typeof cfg.quarkGroup === 'object' ? cfg.quarkGroup : null,
-    contact: cfg.contact && typeof cfg.contact === 'object' ? cfg.contact : null,
-    qqGroup: cfg.qqGroup || '',
     maintainer: cfg.maintainer || '',
     stats: cfg.stats || '',
     // 平台 / 类型词表：详情页 facts 分栏与首页快捷筛选用（数据里 tags 同时含两者）
@@ -440,8 +397,6 @@ export function loadSite(configDir) {
     homePerCategory: Number(cfg.homePerCategory) > 0 ? Math.floor(Number(cfg.homePerCategory)) : 5,
     // 首页分类区块顺序：fixed = site.yaml 的 categories 顺序；recent = 按各分类最新入库时间倒序
     homeCatOrder: cfg.homeCatOrder === 'recent' ? 'recent' : 'fixed',
-    // 衡天云联盟推广：enabled 为 false 时渲染层不输出任何推广位
-    promo: cfg.promo && typeof cfg.promo === 'object' ? cfg.promo : null,
     // 顶部公告条：enabled 为 false 时渲染层不输出，文案/链接由 site.yaml 维护
     notice: cfg.notice && typeof cfg.notice === 'object' ? cfg.notice : null,
   };

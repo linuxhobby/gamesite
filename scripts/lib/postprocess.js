@@ -27,41 +27,11 @@ function copyStaticFileIfExists(staticDir, outDir, name, { missingLog, okLog }) 
   }
 }
 
-function copyDirRecursive(src, dest) {
-  fs.mkdirSync(dest, { recursive: true });
-  for (const name of fs.readdirSync(src)) {
-    const s = path.join(src, name);
-    const d = path.join(dest, name);
-    if (fs.statSync(s).isDirectory()) copyDirRecursive(s, d);
-    else fs.copyFileSync(s, d);
-  }
-}
-
-export function copyExtraStaticFiles({ staticDir, outDir, write }) {
-  copyStaticFileIfExists(staticDir, outDir, 'qq-group.png', {
-    missingLog: '  ! 未找到 static/qq-group.png，关于本站页将不显示 QQ 群二维码',
-  });
-  copyStaticFileIfExists(staticDir, outDir, 'quark-group.png', {
-    missingLog: '  ! 未找到 static/quark-group.png，关于本站 / 联系我们页将不显示夸克网盘群二维码',
-  });
+export function copyExtraStaticFiles({ staticDir, outDir }) {
   copyStaticFileIfExists(staticDir, outDir, 'indexnow-key.txt', {
     okLog: '  · 已复制 IndexNow key 文件',
     missingLog: '  ! 未找到 static/indexnow-key.txt，IndexNow 推送所需的验证文件缺失',
   });
-  const adsSrc = path.join(staticDir, 'ads.txt');
-  if (fs.existsSync(adsSrc)) {
-    write(path.join(outDir, 'ads.txt'), fs.readFileSync(adsSrc, 'utf8'));
-    console.log('  · 已生成 ads.txt');
-  } else {
-    console.log('  ! 未找到 static/ads.txt，AdSense 的 ads.txt 验证与程序化广告将失效');
-  }
-  const promoSrc = path.join(staticDir, 'promo');
-  if (fs.existsSync(promoSrc)) {
-    copyDirRecursive(promoSrc, path.join(outDir, 'promo'));
-    console.log('  · 已复制联盟推广素材 static/promo -> public/promo');
-  } else {
-    console.log('  ! 未找到 static/promo，推广位图片将 404（站点的 promo.enabled 应设为 false）');
-  }
 }
 
 export function pruneOldOgVersions(outDir, ogVersion) {

@@ -67,75 +67,21 @@ const FONT = 'PingFang SC,Microsoft YaHei,Hiragino Sans GB,sans-serif';
 const PW = CARD.w;
 const PH = CARD.h;
 
-/** 各分类占位海报：配色 + 图标 + 专属底纹 + 英文副标题；未收录的分类按名称派生色相 */
+/** 分类占位海报：配色 + 图标 + 底纹 + 英文副标题；未收录分类按名称派生色相兜底 */
 export const CAT_STYLE = {
-  电影: { c1: '#5138d6', c2: '#a274ff', icon: 'film', en: 'FILM', tex: 'perforation' },
-  电视剧: { c1: '#0a6386', c2: '#3fc9f0', icon: 'tv', en: 'TV SERIES', tex: 'scanlines' },
-  纪录片: { c1: '#04614a', c2: '#3ddc97', icon: 'globe', en: 'DOCUMENTARY', tex: 'rings' },
-  动漫: { c1: '#b81a56', c2: '#ff9a4d', icon: 'bubble', en: 'ANIME', tex: 'burst' },
   游戏: { c1: '#511ec2', c2: '#f0569c', icon: 'pad', en: 'GAME', tex: 'pixels' },
-  软件: { c1: '#22344c', c2: '#5b7ba6', icon: 'window', en: 'SOFTWARE', tex: 'grid' },
-  电子书: { c1: '#8a5a33', c2: '#e3b98f', icon: 'book', en: 'E-BOOK', tex: 'pages' },
-  课程: { c1: '#7d4b00', c2: '#ffc857', icon: 'cap', en: 'COURSE', tex: 'pages' },
-  其他: { c1: '#6a5a4d', c2: '#b09881', icon: 'folder', en: 'MISC', tex: 'waves' },
 };
 
 /** 96×96 图标：外层 <g> 给半透明填充 + 白色描边；纯线条元素自行 fill="none" */
 export const ICONS = {
-  film: '<rect x="12" y="30" width="72" height="48" rx="6"/><path fill="none" d="M12 30 28 20l12 10 16-10 16 10 12-8"/><path fill="none" d="M28 30v48M56 30v48" stroke-width="3"/>',
-  tv: '<rect x="12" y="26" width="72" height="48" rx="6"/><path fill="none" d="M34 74h28M48 74v12M32 86h32"/><path fill="none" d="M30 26 44 12M66 26 52 12"/>',
-  globe:
-    '<circle cx="48" cy="48" r="34"/><path fill="none" d="M14 48h68"/><path fill="none" d="M48 14c14 12 20 24 20 34s-6 22-20 34c-14-12-20-24-20-34s6-22 20-34z"/><path fill="none" d="M18 30h60M18 66h60" stroke-width="3"/>',
-  bubble:
-    '<path d="M16 22h64a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H46l-16 14V72h-14a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z"/><circle cx="38" cy="45" r="4" fill="#fff" stroke="none"/><circle cx="50" cy="45" r="4" fill="#fff" stroke="none"/><circle cx="62" cy="45" r="4" fill="#fff" stroke="none"/>',
   pad:
     '<rect x="10" y="30" width="76" height="42" rx="16"/><path fill="none" d="M30 42v14M23 49h14"/><circle cx="64" cy="45" r="5" fill="#fff" stroke="none"/><circle cx="76" cy="55" r="5" fill="#fff" stroke="none"/>',
-  window:
-    '<rect x="14" y="20" width="68" height="56" rx="6"/><path fill="none" d="M14 38h68"/><circle cx="24" cy="29" r="3" fill="#fff" stroke="none"/><circle cx="36" cy="29" r="3" fill="#fff" stroke="none"/><path fill="none" d="M24 50h32M24 62h20" stroke-width="4"/>',
   folder:
     '<path d="M10 28a6 6 0 0 1 6-6h20l8 10h40a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path fill="none" d="M10 46h76" stroke-width="3"/>',
-  // 电子书：摊开的书（两页 + 书脊）
-  book:
-    '<path d="M10 26c14-8 24-8 38 0v46c-14-8-24-8-38 0z"/><path d="M86 26c-14-8-24-8-38 0v46c14-8 24-8 38 0z"/><path fill="none" d="M48 26v46" stroke-width="4"/>',
-  // 课程：学士帽（帽顶菱形 + 帽筒 + 右侧垂下的流苏）
-  cap:
-    '<path d="M48 12 88 34 48 56 8 34z"/><path d="M24 46v10c0 7 11 12 24 12s24-5 24-12V46z"/><path fill="none" d="M88 34v16" stroke-width="4"/><circle cx="88" cy="56" r="5" fill="#fff" stroke="none"/>',
 };
 
 /** 分类专属底纹（240×360 坐标系，画在渐变底之上） */
 const TEX = {
-  // 电影：两侧胶片齿孔
-  perforation() {
-    let s = '';
-    for (let y = 6; y < PH; y += 30)
-      s += `<rect x="13" y="${y}" width="13" height="19" rx="4" stroke="none"/><rect x="${PW - 26}" y="${y}" width="13" height="19" rx="4" stroke="none"/>`;
-    return s;
-  },
-  // 电视剧：扫描线
-  scanlines() {
-    let s = '';
-    for (let y = 12; y < PH; y += 15) s += `<rect x="0" y="${y}" width="${PW}" height="4" stroke="none"/>`;
-    return s;
-  },
-  // 纪录片：等高圈
-  rings() {
-    let s = '';
-    for (let r = 46; r <= 230; r += 38) s += `<circle cx="${PW / 2}" cy="148" r="${r}" fill="none"/>`;
-    return s;
-  },
-  // 动漫：集中线 + 网点
-  burst() {
-    let s = '';
-    for (let i = 0; i < 12; i++) {
-      const a = (i * 30 * Math.PI) / 180;
-      const c = Math.cos(a);
-      const n = Math.sin(a);
-      s += `<path fill="none" d="M${(PW / 2 + c * 52).toFixed(1)} ${(148 + n * 52).toFixed(1)}L${(PW / 2 + c * 260).toFixed(1)} ${(148 + n * 260).toFixed(1)}" stroke-width="8"/>`;
-    }
-    for (let y = 16; y < PH; y += 26)
-      for (let x = 16; x < PW; x += 26) s += `<circle cx="${x}" cy="${y}" r="2" stroke="none"/>`;
-    return s;
-  },
   // 游戏：像素方块
   pixels() {
     let s = '';
@@ -145,26 +91,7 @@ const TEX = {
           s += `<rect x="${x}" y="${y}" width="15" height="15" rx="4" stroke="none"/>`;
     return s;
   },
-  // 软件：网格 + 代码括号
-  grid() {
-    let s = '';
-    for (let x = 30; x < PW; x += 40) s += `<path fill="none" d="M${x} 0V${PH}" stroke-width="2"/>`;
-    for (let y = 30; y < PH; y += 40) s += `<path fill="none" d="M0 ${y}H${PW}" stroke-width="2"/>`;
-    s += '<path fill="none" d="M80 112l-18 36 18 36" stroke-width="6"/><path fill="none" d="M160 112l18 36-18 36" stroke-width="6"/>';
-    return s;
-  },
-  // 电子书：书页上的文字行（长短交错，段落首行缩进）
-  pages() {
-    let s = '';
-    let k = 0;
-    for (let y = 10; y < PH; y += 18, k++) {
-      const indent = k % 5 === 0 ? 30 : 0;
-      const len = Math.max(46, PW - 40 - indent - (k % 3) * 16);
-      s += `<rect x="${20 + indent}" y="${y}" width="${len}" height="6" rx="3" stroke="none"/>`;
-    }
-    return s;
-  },
-  // 其他：波浪
+  // 兜底：波浪
   waves() {
     let s = '';
     for (let k = 0; k < 5; k++)

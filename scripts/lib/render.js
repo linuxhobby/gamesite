@@ -99,96 +99,6 @@ const titleAsideLinks = (ctx = {}) => {
 
 // 页脚导航入口与面包屑规则已收敛到 scripts/lib/nav.js，别在本文件另写一份
 
-// 衡天云联盟推广位：图片 + 赞助链接。rel=sponsored 是 Google 对联盟/赞助链接的硬性要求
-function promoLinkOf(site) {
-  const p = site.promo;
-  if (!p) return '';
-  return p.defaultHref === 'register' && p.registerHref ? p.registerHref : p.activityHref;
-}
-function promoBanner({ src, href, alt, text, cls = '', w = 0, h = 0 }) {
-  const dims = w && h ? ` width="${w}" height="${h}"` : '';
-  return `<div class="promo ${cls}">
-  <a class="promo__link" href="${esc(href)}" target="_blank" rel="sponsored noopener noreferrer" title="${esc(text)}">
-    <img class="promo__img" src="${esc(src)}" alt="${esc(alt)}"${dims} loading="lazy" decoding="async">
-  </a>
-</div>`;
-}
-function promoFooter(site) {
-  const p = site.promo;
-  if (!p || p.enabled === false) return '';
-  const alt = `${p.brand || '推广'} · ${p.text || ''}`;
-  return promoBanner({ src: '/promo/hengtianyun/640x60.webp', href: promoLinkOf(site), alt, text: p.text || '', cls: 'promo--footer', w: 640, h: 60 });
-}
-// 详情页二维码卡片下方的推广位：沿用 600x400 原设计图，宽度跟随媒体列（桌面 ≈218px，窄屏独占一行）
-function promoQr(site) {
-  const p = site.promo;
-  if (!p || p.enabled === false) return '';
-  const alt = `${p.brand || '推广'} · ${p.text || ''}`;
-  return promoBanner({ src: '/promo/hengtianyun/600x400.webp', href: promoLinkOf(site), alt, text: p.text || '', cls: 'promo--qr', w: 600, h: 400 });
-}
-
-/** contact 的 key 允许中英多写法（email / 邮箱、qq / qq群），统一转小写后比对 */
-const EMAIL_KEY = /^(email|邮箱)$/;
-const QQ_KEY = /^(qq|qq群|qq group)$/;
-const HTTP_RE = /^https?:/;
-const PATH_RE = /^\//;
-
-/** 在 site.contact 里按 key 取第一个非空值；accept 可再加一道值校验（如必须是链接） */
-function contactValue(contact, keyRe, accept = () => true) {
-  if (!contact || typeof contact !== 'object') return '';
-  for (const [k, v] of Object.entries(contact)) {
-    const val = String(v ?? '').trim();
-    if (val && keyRe.test(String(k).trim().toLowerCase()) && accept(val)) return val;
-  }
-  return '';
-}
-/** 备用邮箱（key 写 email 或 邮箱 都认），没有则返回空串 */
-const emailOf = (contact) => contactValue(contact, EMAIL_KEY);
-/** QQ 群加入链接（key 写 qq / qq群 / qq group，且必须是个网址），没有则返回空串 */
-const qqLinkOf = (contact) => contactValue(contact, QQ_KEY, (v) => HTTP_RE.test(v));
-
-/** 页面上只出图标，账号名写进 aria-label / title；groupName 是 site.yaml 的 qqGroup */
-const contactItems = (contact, groupName = '') => {
-  const group = String(groupName || '').trim();
-  return contact && typeof contact === 'object'
-    ? Object.entries(contact)
-        .filter(([, v]) => v && String(v).trim())
-        .map(([rawKey, rawVal]) => {
-          const key = String(rawKey).trim().toLowerCase();
-          const val = String(rawVal).trim();
-          if (EMAIL_KEY.test(key))
-            return { label: '邮箱', icon: iconSvg('email'), href: `mailto:${val}`, text: val };
-          if (QQ_KEY.test(key))
-            return {
-              label: group ? `QQ群「${group}」` : 'QQ群',
-              icon: iconSvg('qq'),
-              href: val,
-              text: `加入${group || 'QQ群'}`,
-            };
-          return {
-            label: rawKey,
-            href: HTTP_RE.test(val) || PATH_RE.test(val) ? val : '',
-            text: val,
-          };
-        })
-    : [];
-};
-const contactHtml = (contact, groupName = '') => {
-  const items = contactItems(contact, groupName);
-  if (!items.length) return '';
-  const links = items
-    .map((i) => {
-      const inner = i.icon || esc(i.label);
-      const aria = ` aria-label="${esc(i.label)} ${esc(i.text)}"`;
-      const title = ` title="${esc(i.label)}"`;
-      if (!i.href) return `<span${title}>${inner}</span>`;
-      const attrs = HTTP_RE.test(i.href) ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return `<a href="${esc(i.href)}"${attrs}${title}${aria}>${inner}</a>`;
-    })
-    .join('');
-  return `<p class="foot__contact">${links}</p>`;
-};
-
 /** 2026-11-15 起 URL 带分类：分类页 /<slug>/，详情页 /<slug>/<id>/。
  *  id → 分类 slug 由 build.js 在读完 data/*.yaml 后注入一次，itemHref(id) 的调用点不用改签名，
  *  且路径以数据里的 category 为准（不靠 id 前缀约定，换分类重编号也不会指错目录）。 */
@@ -226,28 +136,14 @@ function catNav(categories, counts, activeCat, total) {
   return `<nav class="cats" aria-label="分类">${items.join('')}</nav>`;
 }
 
-/** 分类 → schema.org 类型。没列出的落到 CreativeWork：猜错类型比不标更糟 */
+/** 分类 → schema.org 类型。本站只有「游戏」，未列出的落到 CreativeWork */
 const SCHEMA_TYPE = {
-  电影: 'Movie',
-  电视剧: 'TVSeries',
-  纪录片: 'TVSeries',
-  动漫: 'Animation',
   游戏: 'VideoGame',
-  软件: 'SoftwareApplication',
-  电子书: 'Book',
-  课程: 'Course',
 };
 
-/** 详情页 title 后缀：只有资源名的话接不住「片名 + 网盘下载」这类长尾词 */
+/** 详情页 title 后缀：接住「游戏名 + 下载」这类长尾词 */
 const TITLE_SUFFIX = {
-  电影: '电影网盘资源',
-  电视剧: '电视剧网盘资源',
-  纪录片: '纪录片网盘资源',
-  动漫: '动漫网盘资源',
   游戏: '游戏网盘下载',
-  软件: '软件网盘下载',
-  电子书: '电子书网盘下载',
-  课程: '课程网盘资源',
 };
 
 /** 结构化数据里最多列多少条：全量链接由正文的 <a> 给蜘蛛，这里只给个概览 */
@@ -404,16 +300,6 @@ function layout({
     (ogImg ? `<meta name="twitter:image" content="${esc(ogImg)}">\n` : '') +
     `<link rel="stylesheet" href="/assets/style.css${v}">\n` +
     `<meta name="search-index-url" content="${esc(searchIndexUrl)}">\n` +
-    `<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>\n` +
-    `<link rel="preconnect" href="https://www.clarity.ms" crossorigin>\n` +
-    `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5363695594162175" crossorigin="anonymous"></script>\n` +
-    `<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "z8v06ndwwd");
-</script>\n` +
     head +
     (finalJsonLd ? jsonLdBlock(finalJsonLd) : '');
 
@@ -434,12 +320,10 @@ ${catNav(categories, counts, activeCat, total)}
 <main class="wrap">
 ${crumb}${body}
 </main>
-${promoFooter(site)}
 <footer class="foot wrap">
   ${footNav(footNavCurrent, footerBaseUrl || baseUrl)}
   <p>共 ${total} 个资源 · ${esc(site.disclaimer)}</p>
   ${site.icp ? `<p class="foot__icp">${esc(site.icp)}</p>` : ''}
-  ${contactHtml(site.contact, site.qqGroup)}
 </footer>
 ${localStats ? TRACK_SCRIPT : ''}
 <script type="module" src="/assets/app.js${v}"></script>
@@ -508,7 +392,7 @@ function listDataScript({ indexAll, activeCat, pageSize }) {
   return `<script type="application/json" id="list-data" data-total="${indexData.length}" data-category="${esc(activeCat)}">${JSON.stringify(indexData.slice(0, pageSize * 2)).replace(/</g, '\\u003c')}</script>`;
 }
 
-/** 分区而不排一条大列表：否则电影这类大分类占满首屏，小分类永远沉底看不见 */
+/** 分区展示：首页按平台分组呈现，避免单一大列表把小平台挤到看不见 */
 function homePage(ctx) {
   const { site, items, categories, total, pageSize, images, baseUrl, indexAll, shareImage, byCat } = ctx;
   // 首页 SEO 文案取自 site.yaml 的 homeTitle / homeDesc / homeH1；{categories} = 分类列表。
@@ -719,60 +603,11 @@ function shareTextOf(item) {
 }
 
 /** 详情页反馈条：紧跟转存链接下面——用户刚发现链接打不开，此刻正需要出口。
-    不放二维码（海报旁 qrbox 已是转存码，同屏再放会被扫错）、不用实底按钮（兜底动作不抢主操作），
-    主路径纯 <a> 零 JS；口令复制按钮是渐进增强（复用 app.js 的 data-copy），
-    noscript 时口令仍以文本露出可手选。夸克群入群与口令按钮排在 QQ 群前面 */
-function feedbackBar({ site, item, baseUrl }) {
+    本站无社群与邮箱，统一引导到「联系我们」页。 */
+function feedbackBar({ site }) {
   if (site.detailFeedback === false) return '';
-  const qq = qqLinkOf(site.contact);
-  const email = emailOf(site.contact);
-  const quark = quarkGroupOf(site);
-  const showQuark = quark && quark.detail;
-  if (!qq && !email && !showQuark) return '';
-
-  const group = String(site.qqGroup || '').trim();
-  const pageUrl = `${baseUrl}${itemHref(item.id)}`;
-  // 邮件预填：带上 id 与页面地址，站长收到就能直接定位到是哪条资源
-  const body = [
-    `资源：${item.title}`,
-    `ID：${item.id}`,
-    `页面：${pageUrl}`,
-    `反馈类型：（链接打不开 / 文件损坏 / 内容有误 / 想找的资源 / 其他）`,
-    `说明：（请描述；选「想找的资源」请写清名称、年份或版本）`,
-  ].join('\n');
-
-  const hint =
-    (item.links.length ? '资源许愿、链接打不开或资源有误？' : '暂无可用链接？') +
-    (showQuark && quark.code
-      ? ` 夸克群口令 <code>${esc(quark.code)}</code>（复制后打开夸克 App 可加群）。`
-      : '');
-  // 四个按钮统一带图标：同一份 ICONS + .feedback__icon，颜色与尺寸由 CSS 统一收口
-  const btns = [
-    showQuark
-      ? `<a class="btn" href="${esc(quark.url)}" target="_blank" rel="noopener noreferrer" aria-label="加入${esc(
-          quark.name
-        )}夸克网盘群">${iconSvg('users', 'feedback__icon')}加入夸克群</a>`
-      : '',
-    showQuark && quark.code
-      ? `<button class="btn" type="button" data-copy="${esc(quark.code)}">${iconSvg('copy', 'feedback__icon')}复制夸克群口令</button>`
-      : '',
-    qq
-      ? `<a class="btn" href="${esc(qq)}" target="_blank" rel="noopener noreferrer" aria-label="加入${
-          group ? `${esc(group)}QQ群` : 'QQ群'
-        }">${iconSvg('qq', 'feedback__icon')}加入QQ群</a>`
-      : '',
-    email
-      ? `<a class="btn" href="mailto:${email}?subject=${encodeURIComponent(
-          `[资源反馈] ${item.title}`
-        )}&amp;body=${encodeURIComponent(body)}">${iconSvg('email', 'feedback__icon')}邮件反馈</a>`
-      : '',
-  ]
-    .filter(Boolean)
-    .join('');
-
   return `<aside class="feedback" aria-label="问题反馈">
-  <p class="feedback__hint">${hint}</p>
-  <div class="feedback__row">${btns}</div>
+  <p class="feedback__hint">链接失效、资源信息有误？<a href="/contact/">到联系我们页反馈 →</a></p>
 </aside>`;
 }
 
@@ -984,7 +819,6 @@ ${facts.map(([k, v]) => `    <tr><th scope="row">${k}</th><td>${v}</td></tr>`).j
   <div class="detail__media">
     <img class="poster" src="${esc(img.detail)}" width="240" height="360" alt="${esc(item.title)}海报" decoding="async" fetchpriority="high">
     ${qrBlock}
-    ${promoQr(site)}
   </div>
   <div class="detail__main">
     <h1 class="detail__title">${esc(item.title)}</h1>
@@ -1011,7 +845,7 @@ ${facts.map(([k, v]) => `    <tr><th scope="row">${k}</th><td>${v}</td></tr>`).j
     <div class="links">
       ${item.links.length ? item.links.map(linkRow).join('\n') : '<p class="muted">暂无可用链接</p>'}
     </div>
-    ${feedbackBar({ site, item, baseUrl })}
+    ${feedbackBar({ site })}
     <div class="detail__share">
       <button class="btn btn--mini" type="button" data-share
         data-url="${esc(shareUrl)}"
@@ -1102,7 +936,7 @@ export function notFoundPage(ctx) {
 <ul class="grid">${picks.map((it) => cardHtml(it, images, !!it.isNew, true)).join('')}</ul>`
     : '';
 
-  // 同一分类最多占 2 个位，否则热词清一色来自收录最多的那个分类（电影），覆盖不到小分类
+  // 同一标签最多占 2 个位，否则热词清一色来自收录最多的平台，覆盖不到其他标签
   const tagStat = new Map();
   for (const it of indexAll || []) {
     for (const t of it.tags || []) {
@@ -1428,8 +1262,7 @@ export function tagPage(ctx) {
   const fill = (s) => String(s || '').replace(/\{count\}/g, count);
   const pageName = fill(meta?.title) || `${label}相关资源`;
 
-  // 分类分布：一个标签天然横跨几个分类（「动作」下既有电影也有动漫），
-  // 三百多张卡片平铺没法用，按分类分块、每块给一个分类页入口，页面才有结构
+  // 分类分布：多分类时按分类分块、每块给一个入口（本站单分类，走单栏平铺）
   const byCat = new Map();
   for (const it of items) {
     if (!byCat.has(it.category)) byCat.set(it.category, []);
@@ -1437,12 +1270,7 @@ export function tagPage(ctx) {
   }
   const groups = [...byCat].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'zh'));
   const topCats = groups.slice(0, 3).map(([c]) => c);
-  // 导语用这一页的真实分布拼出来（条数 / 分类数 / 每类几条），不是换个词的模板句
-  const spread =
-    groups.length > 1
-      ? `分布在 ${groups.length} 个分类里：${groups.map(([c, list]) => `${c} ${list.length} 个`).join('、')}`
-      : `全部属于「${groups[0][0]}」分类`;
-  const lead = `带「${label}」标签的资源共 ${count} 个，${spread}。标签是跨分类聚合的——同一题材的电影、剧集、动漫会一起出现在这一页，比在单个分类里一页页翻更快。`;
+  const lead = `带「${label}」标签的游戏共 ${count} 款。按平台或类型筛选，比在一页页列表里翻更快。`;
 
   const grid = (list) => `<ul class="grid">
 ${list.map((it, i) => cardHtml(it, images, false, i < 5)).join('\n')}
@@ -1588,8 +1416,8 @@ ${cats ? `    <span class="tagcard__cats">${cats}</span>\n` : ''}  </a></li>`;
 
   const body = `<h1 class="page__title page__title--doc">标签索引<span class="page__n">${tags.length} 个标签</span></h1>
 <div class="card-page">
-  <p>本站按题材、平台、工具类型给资源打标签，共 <strong>${tags.length}</strong> 个标签，覆盖 ${total} 个资源。
-  标签比分类更细：想找「科幻」电影或者「Mac」软件，直接点下面的标签，比在分类里翻快得多。</p>
+  <p>本站按平台和类型给游戏打标签，共 <strong>${tags.length}</strong> 个标签，覆盖 ${total} 款游戏。
+  想找 Switch 游戏或者 Roguelike 类型，直接点下面的标签，比在列表里翻快得多。</p>
   <ul class="taglist">
 ${cards}
   </ul>
@@ -1601,7 +1429,7 @@ ${cards}
     description: `${site.title}标签索引（${tags
       .slice(0, 6)
       .map((t) => t.label)
-      .join('、')}等），按题材与平台浏览网盘资源`,
+      .join('、')}等），按平台与类型浏览游戏`,
     activeCat: '',
     body,
     canonicalPath: '/tags/',
@@ -1633,86 +1461,10 @@ ${cards}
   });
 }
 
-/** 夸克网盘群配置（site.yaml 的 quarkGroup）：enabled: false 一键关闭，缺群链接就整块不输出。
-    与 QQ 群并存，页面顺序由调用方控制在 QQ 群之前。 */
-function quarkGroupOf(site) {
-  const g = site && typeof site === 'object' ? site.quarkGroup : null;
-  if (!g || typeof g !== 'object' || g.enabled === false) return null;
-  const url = String(g.url || '').trim();
-  if (!url) return null;
-  return {
-    name: String(g.name || '夸克网盘群').trim(),
-    groupId: String(g.groupId || '').trim(),
-    url,
-    code: String(g.code || '').trim(),
-    qr: String(g.qr || '/quark-group.png').trim(),
-    detail: g.detail !== false,
-  };
-}
-
-/** 加入夸克网盘群区块：关于本站与联系我们两页共用，二维码 + 群链接 + 群口令。
-    复用 .qq-layout / .qq-qr 与 app.js 的 data-copy 全局委托，不新增 CSS 与 JS。 */
-function quarkGroupBlock(site) {
-  const g = quarkGroupOf(site);
-  if (!g) return '';
-  const name = esc(g.name);
-  const codeLine = g.code
-    ? `<p>群口令：<code class="linkrow__url">${esc(g.code)}</code> <button class="btn btn--mini" type="button" data-copy="${esc(
-        g.code
-      )}">复制夸克群口令</button><br><span class="muted">复制整段口令后打开夸克 App，会自动提示加入群聊。</span></p>`
-    : '';
-  return `<h2 id="quark-group">加入「${name}」夸克网盘群</h2>
-  <p>本站的夸克网盘群，资源更新、补链通知与问题反馈都在这里。${g.groupId ? `群 ID：<strong>${esc(g.groupId)}</strong>。` : ''}</p>
-  <div class="qq-layout">
-    <div class="qq-layout__main">
-      <div class="qq-qr">
-        <a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">
-        <img src="${esc(g.qr)}" alt="「${name}」夸克网盘群二维码" width="260" height="260" loading="lazy">
-        </a>
-        <p class="muted">保存二维码，用夸克 App 扫码加入</p>
-      </div>
-    </div>
-    <div class="qq-layout__aside">
-      <p>也可直接 <a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">点击群链接加入</a>：<br><code class="linkrow__url">${esc(g.url)}</code></p>
-      ${codeLine}
-    </div>
-  </div>`;
-}
-
-/** 加入 QQ 群区块：关于本站与联系我们两页共用，改群名 / 群链接 / 邮箱只需动这一处。
- *  aside 可选：关于本站页把机器人指令传进来排在二维码右侧；联系我们页不传，保持单栏。
- *  footer 控制两栏下方的两行联系方式；关于本站页把它们并入右栏，传 false 关掉。 */
-function qqGroupBlock({ qqName, qqLink, contactEmail, aside = '', footer = true }) {
-  // 没配任何 QQ 群 / 邮箱时不渲染整块（gamesite 默认无社群）；配了任一项就自动出现
-  if (!qqName && !qqLink && !contactEmail) return '';
-  return `<h2 id="qq-group">加入${qqName ? `「${esc(qqName)}」` : ''}QQ群</h2>
-  <p>有问题、想交流资源，或者发现链接失效？欢迎扫码加入${qqName ? `QQ群<strong>${esc(qqName)}</strong>` : '本站QQ群'}交流反馈。</p>
-  <div class="qq-layout">
-    <div class="qq-layout__main">
-      <div class="qq-qr">
-        ${qqLink ? `<a href="${esc(qqLink)}" target="_blank" rel="noopener noreferrer">` : ''}
-        <img src="/qq-group.png" alt="${qqName ? `${esc(qqName)} ` : ''}QQ群二维码" width="260" height="260" loading="lazy">
-        ${qqLink ? '</a>' : ''}
-        <p class="muted">扫码加入${qqName ? `QQ群「${esc(qqName)}」` : 'QQ群'}</p>
-      </div>
-    </div>
-    ${aside ? `<div class="qq-layout__aside">${aside}</div>` : ''}
-  </div>
-  ${footer && qqLink ? `<p>也可直接 <a href="${esc(qqLink)}" target="_blank" rel="noopener noreferrer">点击加入 QQ 群</a>。</p>` : ''}
-  ${footer && contactEmail ? `<p>不方便加群也可以发邮件到 <a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>，我们同样会处理。</p>` : ''}`;
-}
-
 export function aboutPage(ctx) {
   const { site, categories, counts, total, items, baseUrl } = ctx;
   const updated = lastmodOfList(items);
   const newest = items.slice(0, 5);
-  /** QQ 群名（site.yaml 的 qqGroup），留空则回退为通用「QQ群」 */
-  const qqName = String(site.qqGroup || '').trim();
-  /** QQ 群链接（site.yaml 的 contact.qq / contact.qq群） */
-  const qqLink = qqLinkOf(site.contact);
-  /** 备用邮箱（site.yaml 的 contact.邮箱），加不了群时的兜底通道 */
-  const contactEmail = emailOf(site.contact);
-  /** 维护者署名（site.yaml 的 maintainer），留空则不输出这一行 */
   const maintainer = String(site.maintainer || '').trim();
   const catRows = (categories || [])
     .map(
@@ -1721,29 +1473,21 @@ export function aboutPage(ctx) {
     )
     .join('\n');
 
-  /** 二维码右侧：入群 CTA（本站无群机器人，不放指令卡） */
-  const qqAside = `${qqLink ? `<p>还没入群？<a href="${esc(qqLink)}" target="_blank" rel="noopener noreferrer">点击加入 QQ 群</a>，或扫上方二维码。</p>` : ''}
-  ${contactEmail ? `<p>不方便加群也可以发邮件到 <a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>，我们同样会处理。</p>` : ''}`;
-
   const body = `<h1 class="page__title page__title--doc">关于本站</h1>
 <div class="card-page">
-  ${quarkGroupBlock(site)}
-  ${qqGroupBlock({ qqName, qqLink, contactEmail, aside: qqAside, footer: false })}
-
   <h2>站点概况</h2>
   <p><strong>${esc(site.title)}</strong> 是一个纯静态的游戏资源索引站：把游戏整理成条目，
   统一给出介绍、海报、平台/类型标签和夸克网盘分享链接，打开网页即可直接使用，无需注册登录。</p>
   <ul>
-    <li>已收录资源：<strong>${total}</strong> 个</li>
-    <li>资源分类：<strong>${(categories || []).length}</strong> 类（${(categories || []).join('、')}）</li>
+    <li>已收录游戏：<strong>${total}</strong> 款</li>
     <li>最近更新：${updated ? `<strong>${esc(updated)}</strong>` : '暂无记录'}</li>
     <li>整站纯静态：页面预先生成，加载快、无广告、不追踪个人信息</li>
   </ul>
 
   <h2>怎么用</h2>
   <ol>
-    <li>首页或分类页浏览海报，也可以直接用顶部搜索框按片名、标签搜索（支持拼音首字母）。</li>
-    <li>点进资源页，用手机<strong>扫码</strong>或点「复制链接」粘贴到浏览器，即可转存到自己的网盘。</li>
+    <li>首页或分类页浏览海报，也可以直接用顶部搜索框按游戏名、标签搜索（支持拼音首字母）。</li>
+    <li>点进详情页，用手机<strong>扫码</strong>或点「复制链接」粘贴到浏览器，即可转存到自己的网盘。</li>
     <li>部分资源有提取码，页面上标明并附带一键复制按钮。</li>
   </ol>
 
@@ -1760,7 +1504,7 @@ ${catRows}
 
   <h2>订阅与推荐</h2>
   <p>新资源入库后可以 RSS 订阅，不必每天来刷页面：<a href="/rss/">查看 RSS 订阅方式与地址</a>。
-  觉得有用也可以把首页加入浏览器书签，便于随时回来找资源。</p>
+  觉得有用也可以把首页加入浏览器书签，便于随时回来找游戏。</p>
 
   <h2>最新入库</h2>
   <ul>
@@ -1779,62 +1523,43 @@ ${newest
   return layout({
     ...ctx,
     title: '关于本站',
-    description: `关于${site.title}：站点概况、分类浏览与转存方法、夸克网盘群与 QQ 群入群方式、机器人指令及最新入库`,
+    description: `关于${site.title}：站点概况、分类浏览与转存方法、最新入库`,
     activeCat: '',
     body,
     canonicalPath: '/about/',
     footNavCurrent: '/about/',
-    keywords: `关于${site.title},${site.title},网盘资源索引`,
+    keywords: `关于${site.title},${site.title},游戏资源索引`,
   });
 }
 
 export function privacyPage(ctx) {
   const { site, baseUrl } = ctx;
-  /** 备用邮箱（site.yaml 的 contact.邮箱），用于「联系我们」兜底 */
-  const contactEmail = emailOf(site.contact);
   const body = `<h1 class="page__title page__title--doc">隐私政策</h1>
 <div class="card-page">
-  <p class="muted">最后更新：2026 年 11 月 5 日</p>
+  <p class="muted">最后更新：2026 年 11 月 29 日</p>
 
-  <p><strong>${esc(site.title)}</strong>（以下简称「本站」，域名 ${esc(baseUrl)}）深知个人隐私的重要性。本政策说明本站如何收集、使用、保护与披露信息，以及你对自己数据的权利。访问本站即表示你同意本政策的约定。</p>
+  <p><strong>${esc(site.title)}</strong>（以下简称「本站」，域名 ${esc(baseUrl)}）深知个人隐私的重要性。本政策说明本站如何收集、使用与保护信息，以及你对自己数据的权利。访问本站即表示你同意本政策的约定。</p>
 
   <h2>一、我们收集的信息</h2>
-  <p>本站是一个纯静态的资源索引站，<strong>不要求注册、登录，也不主动收集姓名、电话、邮箱等个人身份信息</strong>。在正常运行过程中，服务器或CDN可能自动记录访问日志，包含访问时间、请求的页面、浏览器类型、操作系统以及IP地址等，仅用于保障服务稳定、排查故障与统计访问量，不作身份识别用途。</p>
+  <p>本站是一个纯静态的游戏资源索引站，<strong>不要求注册、登录，也不主动收集姓名、电话、邮箱等个人身份信息</strong>。在正常运行过程中，服务器可能自动记录访问日志，包含访问时间、请求的页面、浏览器类型、操作系统以及 IP 地址等，仅用于保障服务稳定、排查故障与统计访问量，不作身份识别用途。</p>
 
   <h2>二、Cookie 与同类技术</h2>
-  <p>本站会出于功能与广告投放的需要使用 Cookie 及类似的本地存储技术。Cookie 是存放在你设备上的小型文本文件，可帮助站点记住你的偏好设置。你随时可以通过浏览器的设置查看、删除或屏蔽 Cookie（详见下文「如何管理 Cookie」）。</p>
+  <p>本站不使用 Cookie，也不接入任何第三方广告、统计或追踪脚本。页面上的搜索、筛选等功能全部在浏览器本地完成，不会把你的查询内容发送到服务器。</p>
 
-  <h2>三、Google AdSense 广告</h2>
-  <p>为了维持站点运营，本站接入了 <strong>Google AdSense</strong> 展示广告。作为第三方广告服务商，Google 及其合作伙伴会利用 Cookie（包括 <strong>DoubleClick DART Cookie</strong>）根据你的浏览历史、兴趣或在本站及互联网上的访问行为，向你投放个性化广告。</p>
-  <ul>
-    <li>Google 使用 DART Cookie 的方式与退出方法，详见 Google 的广告隐私政策：<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>。</li>
-    <li>你可以访问 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 广告设置</a> 关闭基于兴趣的个性化广告。</li>
-    <li>除 Google 外，其他第三方广告网络也可能使用 Cookie 来投放与衡量广告，其使用方式受其各自隐私政策约束。</li>
-  </ul>
+  <h2>三、信息的使用与保护</h2>
+  <p>我们仅在为本站提供服务（访问日志统计）所必需的范围内使用上述信息，并采取合理的技术与管理措施保护信息安全，防止未经授权的访问、泄露或篡改。本站不出售、出租或交易你的个人信息。</p>
 
-  <h2>四、如何管理 Cookie</h2>
-  <p>你可以通过以下方式管理广告与 Cookie：</p>
-  <ul>
-    <li>在浏览器中禁用或删除 Cookie（各浏览器的操作路径不同，通常位于「设置 → 隐私与安全」）。</li>
-    <li>通过 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a> 或 <a href="https://www.youronlinechoices.com/" target="_blank" rel="noopener noreferrer">youronlinechoices.com</a> 选择退出第三方广告 Cookie。</li>
-    <li>请注意：禁用 Cookie 可能导致部分广告不再精准，但不影响你浏览本站内容。</li>
-  </ul>
+  <h2>四、第三方链接</h2>
+  <p>本站仅对网盘资源进行索引与整理，所有文件均存储在夸克网盘上。点击转存或下载链接后将离开本站并进入夸克网盘，其隐私实践由对应平台负责，本站无法控制也不承担相关责任。建议你在使用前阅读夸克的隐私政策。</p>
 
-  <h2>五、信息的使用与保护</h2>
-  <p>我们仅在为本站提供服务（包括访问统计与广告展示）所必需的范围内使用上述信息，并采取合理的物理、技术与管理制度措施保护信息安全，防止未经授权的访问、泄露或篡改。本站不出售、出租或交易你的个人信息。</p>
-
-  <h2>六、第三方链接</h2>
-  <p>本站仅对网盘资源进行索引与整理，所有文件均存储在夸克、百度、阿里等第三方网盘上。点击转存或下载链接后将离开本站并进入相应第三方平台，其隐私实践由对应平台负责，本站无法控制也不承担相关责任。建议你在使用前阅读第三方的隐私政策。</p>
-
-  <h2>七、儿童隐私</h2>
+  <h2>五、儿童隐私</h2>
   <p>本站内容面向一般公众，不针对 13 岁以下儿童。我们不会有意收集儿童的个人信息；若发现误收集，请通过下方方式联系，我们将尽快删除。</p>
 
-  <h2>八、本政策的变更</h2>
+  <h2>六、本政策的变更</h2>
   <p>我们可能不时更新本隐私政策。任何变更都会在本页面发布并更新「最后更新」日期。建议你定期查看。若变更涉及重大调整，我们会以更显著的方式提示。</p>
 
-  <h2>九、联系我们</h2>
-  <p>如对本隐私政策或本站的数据处理有任何疑问，欢迎通过以下方式联系：
-  ${contactEmail ? `<a href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>` : `请通过本站<a href="/contact/">联系我们</a>页的 QQ 群或邮箱渠道`}。</p>
+  <h2>七、联系我们</h2>
+  <p>如对本隐私政策或本站的数据处理有任何疑问，欢迎通过本站<a href="/contact/">联系我们</a>页反馈。</p>
 
   <p class="muted">${esc(site.title)} · <a href="${esc(baseUrl)}/">${esc(baseUrl)}</a></p>
 </div>`;
@@ -1842,24 +1567,17 @@ export function privacyPage(ctx) {
   return layout({
     ...ctx,
     title: '隐私政策',
-    description: `${site.title}隐私政策：说明本站如何收集、使用与保护你的信息，以及 Google AdSense 广告与 Cookie 的使用方式及退出途径`,
+    description: `${site.title}隐私政策：说明本站如何收集、使用与保护你的信息，以及第三方链接的处理方式`,
     activeCat: '',
     body,
     canonicalPath: '/privacy/',
     footNavCurrent: '/privacy/',
-    keywords: '隐私政策,隐私权,Google AdSense,Cookie,个性化广告',
+    keywords: `隐私政策,隐私权,${site.title}`,
   });
 }
 
 export function contactPage(ctx) {
   const { site } = ctx;
-  /** QQ 群名（site.yaml 的 qqGroup），留空则回退为通用「QQ群」 */
-  const qqName = String(site.qqGroup || '').trim();
-  /** QQ 群链接（site.yaml 的 contact.qq / contact.qq群） */
-  const qqLink = qqLinkOf(site.contact);
-  /** 备用邮箱（site.yaml 的 contact.邮箱），加不了群时的兜底通道 */
-  const contactEmail = emailOf(site.contact);
-  /** 维护者署名（site.yaml 的 maintainer），留空则不输出这一行 */
   const maintainer = String(site.maintainer || '').trim();
   const body = `<h1 class="page__title page__title--doc">联系我们</h1>
 <div class="card-page">
@@ -1872,21 +1590,18 @@ export function contactPage(ctx) {
   <p>资源条目由人工整理与索引，版权归原作者或相应权利人所有。本站只提供索引，不托管文件；
   站点说明见 <a href="/about/">关于本站</a>，数据处理见 <a href="/privacy/">隐私政策</a>。</p>
 
-  ${quarkGroupBlock(site)}
-  ${qqGroupBlock({ qqName, qqLink, contactEmail })}
-
   ${maintainer ? `<p class="muted">本站点由 ${esc(maintainer)} 维护</p>` : ''}
 </div>`;
 
   return layout({
     ...ctx,
     title: '联系我们',
-    description: `${site.title}反馈通道：链接失效、内容纠错与版权下架的处理方式，附夸克网盘群、QQ 群与邮箱`,
+    description: `${site.title}反馈通道：链接失效、内容纠错与版权下架的处理方式`,
     activeCat: '',
     body,
     canonicalPath: '/contact/',
     footNavCurrent: '/contact/',
-    keywords: `联系我们,${site.title},链接失效反馈,版权下架,夸克网盘群`,
+    keywords: `联系我们,${site.title},链接失效反馈,版权下架`,
   });
 }
 

@@ -397,56 +397,11 @@ a.tag:hover { background: var(--brand-soft); }
 .card-page tbody tr:last-child th, .card-page tbody tr:last-child td { border-bottom: 0; }
 .card-page td:last-child, .card-page thead th:last-child { text-align: right; }
 .card-page code { word-break: break-all; }
-/* 「QQ群机器人指令」说明块：浅色底 + 品牌左边框，与正文拉开层次。
-   指令用白底小 chip 标出，第一条的长别名列表也好扫读。 */
-.cmd-box {
-  margin: 16px 0;
-  padding: 14px 18px;
-  border-left: 3px solid var(--brand);
-  border-radius: var(--r-box);
-  background: var(--brand-soft);
-}
-.cmd-box > :first-child { margin-top: 0; }
-.cmd-box > :last-child { margin-bottom: 0; }
-.cmd-box code {
-  padding: 1px 5px;
-  border-radius: var(--r-inline);
-  background: var(--surface);
-  word-break: normal;
-}
 /* /all/ 页标题后的网盘入口：换成另一档颜色，不与紫色的资源详情链接抢主次 */
 .card-page a.pan-link { color: var(--pan); }
 .card-page a.pan-link:hover { color: var(--pan-hover); }
 /* 内容页主标题与资源页标题共用同一档 */
 .page__title--doc { font-size: var(--fs-h1); }
-
-/* QQ 群二维码：关于本站页展示 */
-.qq-qr {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin: 8px 0 18px;
-  padding: 16px;
-  background: var(--card);
-  border: 1px dashed var(--border);
-  border-radius: var(--r-box);
-}
-.qq-qr img {
-  display: block;
-  max-width: 260px;
-  width: 100%;
-  height: auto;
-  border-radius: var(--r-box);
-}
-.qq-qr .muted { margin: 0; font-size: var(--fs-sm); text-align: center; max-width: 260px; }
-
-/* QQ 群区块：二维码与右侧内容（关于本站页的机器人指令）并排；
-   窄屏由 flex-wrap 自动堆叠，二维码保持完整宽度。联系我们页没有右栏，视觉不变。 */
-.qq-layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
-.qq-layout__main { flex: 0 0 auto; }
-.qq-layout__aside { flex: 1 1 320px; min-width: 0; }
-.qq-layout__aside > .cmd-box { margin-top: 0; }
 
 /* RSS 订阅地址行：地址 + 复制按钮 */
 .feed-url {
@@ -569,28 +524,6 @@ a.tag:hover { background: var(--brand-soft); }
 
 /* 等宽文本（链接地址 / 订阅地址）统一字体与字号 */
 .linkrow__url, .feed-url__code { font-family: var(--font-mono); font-size: var(--fs-sm); }
-
-/* 详情页反馈条上方的光鸭邀请卡：价格签式徽章 + 醒目文案，和兜底反馈条拉开层次 */
-.detail__promo { margin: 0 0 10px; }
-.detail__promo-link {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--brand);
-  border-radius: var(--r-box);
-  background: var(--brand-soft);
-  color: var(--brand); text-decoration: none;
-  line-height: var(--lh-tight);
-}
-.detail__promo-link:hover { background: var(--fill-hover); text-decoration: none; }
-.detail__promo-badge {
-  flex: 0 0 auto;
-  padding: 2px 8px;
-  border-radius: var(--r-pill);
-  background: var(--brand);
-  color: var(--surface);
-  font-size: var(--fs-sm); font-weight: 700; line-height: var(--lh-tight);
-}
-.detail__promo-text { font-size: var(--fs-lg); font-weight: 700; color: var(--brand); }
 
 /* 详情页反馈条：链接失效 / 资源有误的出口，紧跟在转存链接下面。
    用虚线框 + 中性底与上面的 .linkrow 拉开层次——它是兜底，不是主操作 */
@@ -751,8 +684,7 @@ p.foot__contact { margin-top: 8px; display: flex; justify-content: center; align
   }
   .detail { flex-direction: column; }
   .detail__media { flex: 0 0 auto; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 14px; }
-  /* 媒体列窄屏变横排（海报|二维码）；二维码下的推广位在窄屏会独占一行挡在正文前，直接隐藏 */
-  .promo--qr { display: none; }
+  /* 媒体列窄屏变横排（海报|二维码） */
   /* 翻页块窄屏收成一列：上一个靠左、下一个靠右，保持与桌面一致的镜像关系 */
   .pager { flex-direction: column; }
   .poster { width: 150px; }
@@ -770,25 +702,3 @@ p.foot__contact { margin-top: 8px; display: flex; justify-content: center; align
   .page__notice { flex-basis: 100%; }
 }
 
-/* ============================================================================
-   联盟推广位（衡天云 affiliate）：图片链接，rel=sponsored。
-   不抢首屏、不模仿 AdSense 广告，集中在页脚 / 首页顶部 / 详情页底部。
-   ============================================================================ */
-.promo { margin: 16px 0; text-align: center; line-height: var(--lh-0); }
-.promo__link { display: inline-block; line-height: var(--lh-0); }
-.promo__img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-  border-radius: var(--r-poster);
-  border: 1px solid var(--border);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-/* 页脚全站条：640×60，置于页脚导航之上；下边距收为 0，紧跟的 .foot 单独收紧上内边距 */
-.promo--footer { margin: 8px 0 0; }
-.promo--footer .promo__img { width: 100%; max-width: 640px; }
-.promo--footer + .foot { padding-top: 12px; }
-/* 详情页二维码下方的推广位：跟随媒体列宽（桌面 ≈218px），与二维码框同宽对齐 */
-.promo--qr { margin: 0; }
-.promo--qr .promo__img { width: 100%; }
