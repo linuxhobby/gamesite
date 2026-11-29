@@ -31,7 +31,9 @@ npm run serve          # 本地预览 http://localhost:4321
 
 ## 数据规范
 
-数据在 `data/game.yaml`，一个游戏一个条目：
+数据在 `data/` 下，一个游戏一个条目。`game.yaml` 是活动分片（最多 300 条），满了自动封存为 `game-0001-0300.yaml` 这类区间文件，再开新分片。构建脚本读所有 YAML，对分片无感。
+
+单条格式：
 
 ```yaml
 - id: g-0001                       # 长期不变，详情页 URL = /game/g-0001/
@@ -50,7 +52,7 @@ npm run serve          # 本地预览 http://localhost:4321
     packed: true
 ```
 
-新增条目：`npm run new`（交互式），或直接编辑 YAML。
+新增条目：`npm run new`（交互式，自动算 id、自动分片），或直接编辑 YAML。批量导入后超过 300 条想拆分：`npm run split:data`。
 
 ### 标签口径（重要）
 

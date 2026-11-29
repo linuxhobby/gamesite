@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// 交互式新增游戏条目到 data/game.yaml
+// 交互式新增游戏条目到 data/（活动分片 game.yaml，满 300 条自动封存）
 // 用法：npm run new
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
-import yaml from 'js-yaml';
+import { CHUNK_SIZE, nextId, append } from './lib/game-data.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const dataFile = path.join(root, 'data', 'game.yaml');
+const dataDir = path.join(root, 'data');
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
 const ask = async (q, def = '') => {
@@ -17,15 +17,16 @@ const ask = async (q, def = '') => {
 
 console.log('新增游戏条目（Ctrl+C 取消）\n');
 
-const existing = yaml.load(fs.readFileSync(dataFile, 'utf8')) || [];
-const ids = existing.map((r) => r.id).filter(Boolean);
-const maxNum = ids.reduce((m, id) => {
-  const n = Number(String(id).match(/g-(\d+)/)?.[1] || 0);
-  return Math.max(m, n);
-}, 0);
-const nextId = `g-${String(maxNum + 1).padStart(4, '0')}`;
+const computedId = nextId(dataDir);
+const activeCount = (() => {
+  try {
+    return (fs.readFileSync(path.join(dataDir, 'game.yaml'), 'utf8').match(/^- id:/gm) || []).length;
+  } catch {
+    return 0;
+  }
+})();
 
-const id = await ask('ID（不改，详情页 URL 用）', nextId);
+const id = await ask('ID（不改，详情页 URL 用）', computedId);
 const title = await ask('游戏名', '');
 if (!title) {
   console.error('游戏名不能为空');
@@ -57,10 +58,8 @@ const entry = {
   ...(size ? { files: { count: 1, size, format: 'ZIP', packed: true } } : {}),
 };
 
-existing.push(entry);
-const header = fs.readFileSync(dataFile, 'utf8').split('\n').find((l) => l.startsWith('#')) || '# 游戏资源数据';
-fs.writeFileSync(dataFile, `${header}\n${yaml.dump(existing, { lineWidth: -1, noRefs: true })}`, 'utf8');
-
-console.log(`\n已写入 ${id} ${title} 到 data/game.yaml`);
+const file = append(dataDir, entry);
+console.log(`\n已写入 ${id} ${title} 到 data/${file}`);
+console.log(`当前分片：${(activeCount + 1)} / ${CHUNK_SIZE} 条（满 ${CHUNK_SIZE} 条自动封存）`);
 console.log('下一步：把海报放到 static/images/game/ 下，然后 npm run build');
 rl.close();

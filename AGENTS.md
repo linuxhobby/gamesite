@@ -23,7 +23,7 @@ npm run check:secrets      # 公开仓库信息暴露门禁
 
 | 路径 | 说明 |
 |---|---|
-| `data/game.yaml` | 唯一数据源，一个游戏一个条目 |
+| `data/game.yaml` | 活动分片（≤300 条），满了封存为 `game-XXXX-YYYY.yaml`；构建读全部 `.yaml` |
 | `config/site.yaml` | 站点配置：站名、分类、平台/类型词表、页面条数 |
 | `config/tags.yaml` | 标签 URL 别名（`tagSlugs`）、同义归一（`tagAliases`）、建页阈值 |
 | `scripts/build.js` | 构建入口：读数据 → 出页面 / sitemap / 搜索索引 / RSS |

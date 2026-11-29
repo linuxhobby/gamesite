@@ -12,6 +12,7 @@
     "serve": "node scripts/serve.js",
     "dev": "node scripts/build.js && node scripts/serve.js",
     "new": "node tools/new-game.mjs",
+    "split:data": "node tools/split-game-data.mjs",
     "audit:css": "node scripts/audit-css.js",
     "lint": "eslint --no-error-on-unmatched-pattern scripts tools theme/assets",
     "check:secrets": "node scripts/check-secrets.mjs",
